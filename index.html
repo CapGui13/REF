@@ -1,271 +1,233 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#141414">
-<title>REF — Fiches d'arbitrage</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --felt:#1a4d2e;--felt-lt:#2e7d4f;--gold:#c8973a;
-  --cream:#faf6ef;--card:#fffdf8;--bd:#e8dfc8;
-  --txt:#1a1410;--txt2:#6b5d4e;--txt3:#b0a090;
-  --shadow:0 2px 8px rgba(0,0,0,.13),0 1px 2px rgba(0,0,0,.07);
-  --r:11px;
-}
-@media(prefers-color-scheme:dark){
-  :root{--cream:#0d1a10;--card:#14200f;--bd:#253820;--txt:#f0ebe0;--txt2:#8aaa88;--txt3:#4a6048;--shadow:0 2px 10px rgba(0,0,0,.5)}
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--cream)}
-body{
-  font-family:'Source Serif 4',Georgia,serif;background:var(--cream);color:var(--txt);
-  min-height:100vh;max-width:520px;margin:0 auto;
-}
-button{font:inherit}
-header{
-  background:#141414;padding:max(env(safe-area-inset-top,0px),12px) 18px 12px;
-  display:flex;align-items:center;justify-content:space-between;position:fixed;
-  top:0;left:0;right:0;max-width:520px;margin:0 auto;z-index:200;
-  border-bottom:1px solid rgba(200,151,58,.28);min-height:60px;
-}
-.logo-text{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
-.logo-text h1{font-family:'Exo 2',sans-serif;font-size:16px;font-weight:800;color:#fff;letter-spacing:.4px}
-.logo-text p{font-size:10px;color:rgba(255,255,255,.36);margin-top:1px;letter-spacing:.5px}
-.hd-suits{display:flex;gap:4px;margin-left:auto}
-.hd-suits span{font-size:16px}.s{color:#6b9fd4}.h{color:#d4706a}.d{color:#c8924a}.c{color:#6aaa78}
-
-#list-view{padding-top:60px}
-.hero{
-  background:#202020;color:#fff;padding:20px 18px 17px;border-bottom:1px solid rgba(200,151,58,.15)
-}
-.hero-title{font-family:'Exo 2',sans-serif;font-size:19px;font-weight:800}
-.hero-sub{font-size:12px;color:rgba(255,255,255,.45);margin-top:4px}
-.count{color:var(--gold);font-weight:700}
-
-.file-list{padding:16px 18px 28px;display:flex;flex-direction:column;gap:9px}
-.file-item{
-  background:var(--card);border:1px solid var(--bd);border-radius:var(--r);
-  padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;
-  box-shadow:var(--shadow);transition:transform .12s,filter .12s;
-}
-.file-item:active{transform:scale(.98);filter:brightness(.96)}
-.file-icon{
-  width:42px;height:42px;border-radius:10px;flex-shrink:0;
-  background:linear-gradient(135deg,var(--felt),var(--felt-lt));
-  display:flex;align-items:center;justify-content:center;font-size:20px
-}
-.file-text{min-width:0;flex:1}
-.file-name{
-  font-weight:700;font-size:14px;font-family:'Exo 2',sans-serif;
-  line-height:1.2;overflow:hidden;text-overflow:ellipsis
-}
-.file-law{font-size:11px;color:var(--txt2);margin-top:3px}
-.chev{color:var(--gold);font-size:21px;flex-shrink:0}
-.loading,.error{padding:32px 18px;text-align:center;color:var(--txt2);font-size:13px}
-.error{color:#c85a52}
-
-
-/* ── LIGHTBOX QPJB ── */
-.lightbox{
-  display:flex;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.95);
-  flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
-  opacity:0;pointer-events:none;transition:opacity .5s ease;
-  will-change:opacity;-webkit-transform:translateZ(0);transform:translateZ(0)
-}
-.lightbox.open{opacity:1;pointer-events:all}
-.lightbox-track{display:flex;align-items:center;justify-content:center;width:100%;height:calc(100vh - 80px);position:relative}
-.lightbox-img{
-  position:absolute;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;
-  box-shadow:0 8px 40px rgba(0,0,0,.7);
-  transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .3s;will-change:transform
-}
-.lightbox-close{
-  position:absolute;top:max(env(safe-area-inset-top,0px),14px);right:18px;
-  width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);
-  border:none;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;
-  transition:opacity .15s;z-index:3
-}
-.lightbox-nav{
-  position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;
-  background:rgba(255,255,255,.15);border:none;color:#fff;font-size:32px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;transition:background .15s,opacity .15s;z-index:2
-}
-.lightbox-nav:hover{background:rgba(255,255,255,.28)}
-.lightbox-prev{left:16px}.lightbox-next{right:16px}
-.lightbox-name{
-  position:absolute;bottom:max(env(safe-area-inset-bottom,0px),14px);left:0;right:0;
-  text-align:center;font-size:12px;color:rgba(255,255,255,.45);padding:0 24px
-}
-
-</style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b4a">
+  <meta name="description" content="Fiches pratiques originales et références pour l’arbitrage du bridge.">
+  <title>REF — Aide à l’arbitrage du bridge</title>
+  <link rel="stylesheet" href="ref.css">
+  <script src="ref.js" defer></script>
 </head>
 <body>
-
-<header>
-  <div style="width:54px"></div>
-  <div class="logo-text">
-    <h1>REF</h1>
-    <p>Fiches d'arbitrage</p>
-  </div>
-  <div class="hd-suits"><span class="s">♠</span><span class="h">♥</span><span class="d">♦</span><span class="c">♣</span></div>
+<a class="skip-link" href="#recherche">Aller à la recherche</a>
+<header class="site-header">
+  <div class="header-inner"><a class="brand" href="./" aria-label="REF, accueil">REF</a><span class="brand-separator"></span><span class="header-label">Aide à l’arbitrage du bridge</span><nav aria-label="Navigation principale"><a href="#fiches">Les fiches</a><a href="#patton">Patton suisse</a></nav></div>
 </header>
-
-<main id="list-view">
-  <section class="hero">
-    <div class="hero-title">Références d'arbitrage</div>
-    <div class="hero-sub"><span class="count" id="count">…</span> fiches disponibles</div>
+<main id="contenu">
+  <section class="intro" aria-labelledby="page-title">
+    <p class="eyebrow">Mémento d’arbitrage</p><h1 id="page-title">Les bons réflexes à la table.</h1>
+    <p class="intro-text">18 fiches pratiques pour identifier l’incident, décider avec méthode et retrouver la règle applicable.</p>
+    <div class="intro-meta"><span>18 fiches originales</span><span>3 thèmes</span><span>Code 2017 · RNC 2026</span></div>
   </section>
-  <div id="list" class="file-list"><div class="loading">Chargement des fiches…</div></div>
+  <section id="recherche" class="finder" aria-labelledby="search-title">
+    <div class="finder-heading"><div><p class="eyebrow">Trouver une règle</p><h2 id="search-title">Recherche rapide</h2></div><button id="print-all" class="button button-outline" type="button">Imprimer toutes les fiches</button></div>
+    <form class="search-form" role="search" onsubmit="return false"><label for="search">Rechercher par thème, titre ou numéro de loi</label><div class="search-row"><input id="search" type="search" autocomplete="off" placeholder="Ex. renonce, écran, 27"><button id="clear-search" class="button button-quiet" type="button">Effacer</button></div></form>
+    <div class="filters" role="group" aria-label="Filtrer par thème"><button class="filter" data-group-filter="" type="button" aria-pressed="true">Tous</button><button class="filter" type="button" aria-pressed="false" data-group-filter="Annonces">Annonces</button><button class="filter" type="button" aria-pressed="false" data-group-filter="Jeu de la carte">Jeu de la carte</button><button class="filter" type="button" aria-pressed="false" data-group-filter="Écrans">Écrans</button></div>
+    <p class="result-count" id="result-count" role="status" aria-live="polite">18 fiches disponibles</p>
+    <div id="no-results" class="no-results" hidden><strong>Aucune fiche ne correspond à cette recherche.</strong><p>Essayez un autre mot ou numéro de loi.</p><button id="reset-results" class="button button-outline" type="button">Afficher toutes les fiches</button></div>
+  </section>
+  <section id="index" class="index-panel" aria-label="Sommaire des fiches"><section class="index-group" data-index-group="Annonces" aria-labelledby="index-annonces"><h3 id="index-annonces">Annonces</h3><ul><li class="index-item" data-index-id="passe-hors-tour"><a class="index-link" href="#passe-hors-tour"><span class="index-number">01</span><span class="index-copy"><span class="index-title">Un joueur passe trop tôt</span><span class="index-law">Lois 29–30</span></span></a></li><li class="index-item" data-index-id="enchere-hors-tour"><a class="index-link" href="#enchere-hors-tour"><span class="index-number">02</span><span class="index-copy"><span class="index-title">Une enchère est faite avant son tour</span><span class="index-law">Lois 29–31</span></span></a></li><li class="index-item" data-index-id="contre-surcontre-hors-tour"><a class="index-link" href="#contre-surcontre-hors-tour"><span class="index-number">03</span><span class="index-copy"><span class="index-title">Contre ou surcontre avant son tour</span><span class="index-law">Lois 29, 32, 36</span></span></a></li><li class="index-item" data-index-id="enchere-insuffisante"><a class="index-link" href="#enchere-insuffisante"><span class="index-number">04</span><span class="index-copy"><span class="index-title">L’enchère est trop basse</span><span class="index-law">Lois 27</span></span></a></li><li class="index-item" data-index-id="changement-declaration"><a class="index-link" href="#changement-declaration"><span class="index-number">10</span><span class="index-copy"><span class="index-title">Un joueur veut changer son annonce</span><span class="index-law">Lois 25</span></span></a></li><li class="index-item" data-index-id="carte-exposee-annonces"><a class="index-link" href="#carte-exposee-annonces"><span class="index-number">13</span><span class="index-copy"><span class="index-title">Une carte est montrée pendant les annonces</span><span class="index-law">Lois 24</span></span></a></li><li class="index-item" data-index-id="declaration-comparable"><a class="index-link" href="#declaration-comparable"><span class="index-number">15</span><span class="index-copy"><span class="index-title">Le remplacement d’une annonce est-il comparable ?</span><span class="index-law">Lois 23 (et 27, 30–32)</span></span></a></li><li class="index-item" data-index-id="retrait-restrictions-attaque"><a class="index-link" href="#retrait-restrictions-attaque"><span class="index-number">16</span><span class="index-copy"><span class="index-title">Annonce retirée : restreindre une attaque ?</span><span class="index-law">Lois 26 (23, 16C, 59)</span></span></a></li><li class="index-item" data-index-id="explication-ou-application"><a class="index-link" href="#explication-ou-application"><span class="index-number">18</span><span class="index-copy"><span class="index-title">La paire s’est trompée : annonce ou explication ?</span><span class="index-law">Lois 20–21, 40, 75</span></span></a></li></ul></section><section class="index-group" data-index-group="Jeu de la carte" aria-labelledby="index-jeu-de-la-carte"><h3 id="index-jeu-de-la-carte">Jeu de la carte</h3><ul><li class="index-item" data-index-id="renonce-a-corriger"><a class="index-link" href="#renonce-a-corriger"><span class="index-number">05</span><span class="index-copy"><span class="index-title">La renonce peut-elle être corrigée ?</span><span class="index-law">Lois 61–63</span></span></a></li><li class="index-item" data-index-id="renonce-consommee"><a class="index-link" href="#renonce-consommee"><span class="index-number">06</span><span class="index-copy"><span class="index-title">Renonce consommée : transférer des levées ?</span><span class="index-law">Lois 63–64</span></span></a></li><li class="index-item" data-index-id="carte-penalisee-nature"><a class="index-link" href="#carte-penalisee-nature"><span class="index-number">07</span><span class="index-copy"><span class="index-title">Carte exposée : principale ou secondaire ?</span><span class="index-law">Lois 49–50</span></span></a></li><li class="index-item" data-index-id="cartes-penalisees-options"><a class="index-link" href="#cartes-penalisees-options"><span class="index-number">08</span><span class="index-copy"><span class="index-title">Carte(s) pénalisée(s) : choix du déclarant</span><span class="index-law">Lois 50–51 (et 52)</span></span></a></li><li class="index-item" data-index-id="entame-hors-tour"><a class="index-link" href="#entame-hors-tour"><span class="index-number">09</span><span class="index-copy"><span class="index-title">Le mauvais défenseur entame face visible</span><span class="index-law">Lois 41, 53–54, 50</span></span></a></li><li class="index-item" data-index-id="jeu-premature"><a class="index-link" href="#jeu-premature"><span class="index-number">12</span><span class="index-copy"><span class="index-title">Un défenseur joue avant son partenaire</span><span class="index-law">Lois 57 (et 59)</span></span></a></li><li class="index-item" data-index-id="cartes-simultanees"><a class="index-link" href="#cartes-simultanees"><span class="index-number">14</span><span class="index-copy"><span class="index-title">Deux cartes sont jouées en même temps</span><span class="index-law">Lois 58, 47, 50, 67</span></span></a></li></ul></section><section class="index-group" data-index-group="Écrans" aria-labelledby="index-ecrans"><h3 id="index-ecrans">Écrans</h3><ul><li class="index-item" data-index-id="arbitrage-ecrans"><a class="index-link" href="#arbitrage-ecrans"><span class="index-number">11</span><span class="index-copy"><span class="index-title">Arbitrer une annonce avec écran</span><span class="index-law">RNC FFB 85–92, 94–95 (2026)</span></span></a></li><li class="index-item" data-index-id="entame-hors-tour-ecran"><a class="index-link" href="#entame-hors-tour-ecran"><span class="index-number">17</span><span class="index-copy"><span class="index-title">Entame du mauvais côté avec écran</span><span class="index-law">RNC FFB 93 (2026), 54, 72C</span></span></a></li></ul></section></section>
+  <section id="fiches" class="sheets" aria-label="Fiches pratiques">
+<article class="sheet" id="passe-hors-tour" data-title="Un joueur passe trop tôt" data-laws="29–30" data-group="Annonces" aria-labelledby="passe-hors-tour-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 01</span><span>Annonces</span><span class="law-tag">Lois 29–30</span></div>
+    <div class="sheet-title-row"><h2 id="passe-hors-tour-title" tabindex="-1">Un joueur passe trop tôt</h2><button class="button button-quiet print-sheet" data-print-sheet="passe-hors-tour" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Interrompre les annonces. Repérer le joueur qui avait la parole et le sens du Passe. Ne laisser personne le modifier spontanément.</p></div>
+  <section class="decisions" aria-labelledby="passe-hors-tour-decision"><h3 id="passe-hors-tour-decision">Décision</h3><ol><li><h4>Le Passe est accepté</h4><p>L’adversaire de gauche du fautif déclare en acceptant le Passe : on poursuit sans rectification au titre du hors-tour. Sinon, annuler le Passe et rendre la parole au joueur prévu.</p></li><li><h4>Refus : l’adversaire de droite devait parler</h4><p>Le fautif devra passer à sa prochaine occasion de déclarer. Son partenaire conserve son droit de parler.</p></li><li><h4>Refus : le partenaire ou l’adversaire de gauche devait parler</h4><p>Dans le second cas, le fautif ne doit pas encore avoir déclaré. Le partenaire peut annoncer légalement mais sans exploiter l’information irrégulière. Le fautif peut annoncer à son tour : remplacement comparable, aucune rectification supplémentaire sous réserve de 23C ; sinon, le partenaire devra passer à sa prochaine occasion. Examiner 16C, 26B et 72C.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Si le fautif a déjà déclaré avant de passer au tour de son adversaire de gauche, examiner la loi 25. Passe artificiel ou sur enchère artificielle du partenaire : loi 31. Le dommage éventuel reste à évaluer.</p></div></details>
+  <section class="example" aria-labelledby="passe-hors-tour-example"><h3 id="passe-hors-tour-example">Exemple</h3><p>Donneur Est. Sud passe avant Est. Ouest, adversaire de gauche de Sud, refuse ce Passe. Est ouvre 1♦ : Sud doit passer à son tour ; Nord n’est pas obligé de passer au sien.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-17-a-39-183998">Code international — lois 17 à 39</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="enchere-hors-tour" data-title="Une enchère est faite avant son tour" data-laws="29–31" data-group="Annonces" aria-labelledby="enchere-hors-tour-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 02</span><span>Annonces</span><span class="law-tag">Lois 29–31</span></div>
+    <div class="sheet-title-row"><h2 id="enchere-hors-tour-title" tabindex="-1">Une enchère est faite avant son tour</h2><button class="button button-quiet print-sheet" data-print-sheet="enchere-hors-tour" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Immobiliser la séquence. Identifier l’ordre normal des annonces, ce que signifie l’enchère prématurée et si le fautif a déjà parlé.</p></div>
+  <section class="decisions" aria-labelledby="enchere-hors-tour-decision"><h3 id="enchere-hors-tour-decision">Décision</h3><ol><li><h4>Acceptation</h4><p>L’adversaire de gauche du fautif peut poursuivre en acceptant la déclaration. En l’absence d’acceptation, la retirer et rétablir l’ordre normal.</p></li><li><h4>C’était au tour de l’adversaire de droite</h4><p>S’il passe, le fautif doit répéter son enchère, sans rectification si elle est légale. S’il annonce légalement autre chose, le fautif peut produire toute déclaration légale : si comparable, pas d’autre rectification sous réserve de 23C ; sinon son partenaire passe à sa prochaine occasion.</p></li><li><h4>C’était au tour du partenaire ou de l’adversaire de gauche</h4><p>Pour ce dernier cas, seulement si le fautif n’a pas encore parlé. Le partenaire annonce librement sous 16C2 ; puis appliquer le critère de comparabilité au remplacement par le fautif à son tour.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Si l’annonce répétée est illégale, traiter aussi cette irrégularité. Si déclaration hors tour artificielle, tenir compte des couleurs réellement montrées (29C). Au tour de l’adversaire de gauche après une déclaration antérieure, consulter 25. En cas de remplacement non comparable, vérifier 16C, 26B, 72C.</p></div></details>
+  <section class="example" aria-labelledby="enchere-hors-tour-example"><h3 id="enchere-hors-tour-example">Exemple</h3><p>Donneur Ouest. Nord ouvre 1♠ avant Ouest ; Est n’accepte pas. Ouest passe : Nord doit répéter son 1♠ légal.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-17-a-39-183998">Code international — lois 17 à 39</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="contre-surcontre-hors-tour" data-title="Contre ou surcontre avant son tour" data-laws="29, 32, 36" data-group="Annonces" aria-labelledby="contre-surcontre-hors-tour-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 03</span><span>Annonces</span><span class="law-tag">Lois 29, 32, 36</span></div>
+    <div class="sheet-title-row"><h2 id="contre-surcontre-hors-tour-title" tabindex="-1">Contre ou surcontre avant son tour</h2><button class="button button-quiet print-sheet" data-print-sheet="contre-surcontre-hors-tour" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Vérifier la déclaration contrée ou surcontrée et la légalité intrinsèque de X ou XX. Identifier ensuite qui devait parler.</p></div>
+  <section class="decisions" aria-labelledby="contre-surcontre-hors-tour-decision"><h3 id="contre-surcontre-hors-tour-decision">Décision</h3><ol><li><h4>Le X ou XX est inadmissible</h4><p>Un contre ou surcontre interdit par la loi 19 ne devient pas valable par acceptation. Traiter sous 36.</p></li><li><h4>Le X ou XX est admissible, hors tour</h4><p>L’adversaire de gauche peut l’accepter. Sinon, annuler et rétablir le tour normal.</p></li><li><h4>Après annulation</h4><p>Si l’adversaire de droite devait parler et passe, le fautif répète son X/XX, sauf inadmissibilité (36). S’il annonce autre chose, toute déclaration légale est possible : comparable = pas de rectification supplémentaire sous réserve de 23C ; sinon le partenaire passe à sa prochaine occasion. Si le partenaire devait parler, il annonce légalement sous 16C2 avant la décision de comparabilité au tour du fautif.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Si un X/XX est produit au tour de l’adversaire de gauche après une déclaration antérieure du fautif, loi 25. Vérifier 16C, 26B et 72C quand non comparable. Ne pas traiter une inadmissibilité comme un simple hors-tour.</p></div></details>
+  <section class="example" aria-labelledby="contre-surcontre-hors-tour-example"><h3 id="contre-surcontre-hors-tour-example">Exemple</h3><p>Sud ouvre 1♥, Ouest passe. Sud contre son propre contrat avant que Nord parle : ce X est inadmissible, quel que soit l’accord supposé. Appliquer 36, pas une acceptation de convenance.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-17-a-39-183998">Code international — lois 17 à 39</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="enchere-insuffisante" data-title="L’enchère est trop basse" data-laws="27" data-group="Annonces" aria-labelledby="enchere-insuffisante-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 04</span><span>Annonces</span><span class="law-tag">Lois 27</span></div>
+    <div class="sheet-title-row"><h2 id="enchere-insuffisante-title" tabindex="-1">L’enchère est trop basse</h2><button class="button button-quiet print-sheet" data-print-sheet="enchere-insuffisante" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Ne pas laisser le fautif augmenter son enchère de lui-même. Vérifier le palier, la dénomination qu’elle signifie et le tour de parole.</p></div>
+  <section class="decisions" aria-labelledby="enchere-insuffisante-decision"><h3 id="enchere-insuffisante-decision">Décision</h3><ol><li><h4>Acceptation par l’adversaire de gauche</h4><p>Il peut poursuivre sur l’enchère insuffisante ; s’il déclare, son acceptation est acquise.</p></li><li><h4>Refus : remplacement autorisé sans autre rectification</h4><p>La plus petite enchère suffisante montrant la même dénomination (27B1a) ou un remplacement comparable au sens de 23A (27B1b) permettent de poursuivre, sous réserve de l’examen du dommage.</p></li><li><h4>Autre remplacement</h4><p>Une enchère suffisante ou un Passe oblige le partenaire à passer jusqu’à la fin des annonces. Un X/XX non comparable est annulé ; le fautif doit alors produire une déclaration permise et le partenaire est tenu de passer jusqu’à la fin.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Une insuffisante hors tour relève de 31. Une correction spontanée suit les règles de 27C : l’adversaire conserve son droit d’acceptation de l’insuffisante initiale ; s’il la refuse, un remplacement prématuré légal reste en principe acquis. Un remplacement encore insuffisant peut aussi être accepté ; s’il est refusé, appliquer 27B3–4. En cas de remplacement restrictif, examiner 26B et 72C ; même après poursuite normale, 27D permet de réparer un dommage attribuable à l’infraction.</p></div></details>
+  <section class="example" aria-labelledby="enchere-insuffisante-example"><h3 id="enchere-insuffisante-example">Exemple</h3><p>Sud ouvre 1♠. Ouest, à son tour, dit 1♥. Nord refuse. Si 2♥ est la plus petite enchère suffisante montrant la même dénomination que 1♥, elle peut remplacer cette dernière sans autre rectification selon 27B1a.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-17-a-39-183998">Code international — lois 17 à 39</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="renonce-a-corriger" data-title="La renonce peut-elle être corrigée ?" data-laws="61–63" data-group="Jeu de la carte" aria-labelledby="renonce-a-corriger-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 05</span><span>Jeu de la carte</span><span class="law-tag">Lois 61–63</span></div>
+    <div class="sheet-title-row"><h2 id="renonce-a-corriger-title" tabindex="-1">La renonce peut-elle être corrigée ?</h2><button class="button button-quiet print-sheet" data-print-sheet="renonce-a-corriger" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Suspendre le jeu. Identifier la couleur demandée ou la carte imposée, les cartes détenues et l’avancement du jeu. Ne pas faire rouvrir les plis sans autorisation.</p></div>
+  <section class="decisions" aria-labelledby="renonce-a-corriger-decision"><h3 id="renonce-a-corriger-decision">Décision</h3><ol><li><h4>Non consommée : corriger</h4><p>Le fautif remplace sa carte irrégulière par une carte autorisée. Une carte retirée de la main cachée d’un défenseur devient une carte pénalisée principale. Pas de pénalité de carte pour le déclarant, le mort ou la carte déjà visible d’un défenseur, sous réserve de 43B2(b).</p></li><li><h4>Consommée : maintenir le pli</h4><p>Si le fautif ou son partenaire a joué ou désigné une carte pour le pli suivant, ou si les critères de revendication/concession de 63A s’appliquent, ne pas refaire le pli. Consulter 64 pour les transferts et le dommage.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Le camp non fautif peut reprendre ses cartes jouées après l’erreur mais avant sa découverte. Le joueur fautif placé ensuite peut alors reprendre sa carte (pénalisée s’il défend). À la douzième levée, correction même si consommée avant rangement des quatre mains ; sur le même pli, deux renonces adverses se corrigent si seul un camp a joué pour le suivant (62C3). Vérifier exactement les conditions de revendication/concession 63A3–4. Information non autorisée : 16C.</p></div></details>
+  <section class="example" aria-labelledby="renonce-a-corriger-example"><h3 id="renonce-a-corriger-example">Exemple</h3><p>À la sixième levée, Est défausse ♣3 sur Cœur alors qu’il détient ♥7. Découverte avant qu’EO joue pour la suivante et sans revendication/concession : ♥7 remplace ♣3, qui devient une carte pénalisée principale.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-40-a-64-183999">Code international — lois 40 à 64</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="renonce-consommee" data-title="Renonce consommée : transférer des levées ?" data-laws="63–64" data-group="Jeu de la carte" aria-labelledby="renonce-consommee-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 06</span><span>Jeu de la carte</span><span class="law-tag">Lois 63–64</span></div>
+    <div class="sheet-title-row"><h2 id="renonce-consommee-title" tabindex="-1">Renonce consommée : transférer des levées ?</h2><button class="button button-quiet print-sheet" data-print-sheet="renonce-consommee" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Établir le pli précis, le joueur ayant renoncé, le camp qui a remporté le pli et les plis ultérieurement gagnés. Vérifier d’abord que 63 rend la renonce consommée et qu’une exception de correction ne s’applique pas.</p></div>
+  <section class="decisions" aria-labelledby="renonce-consommee-decision"><h3 id="renonce-consommee-decision">Décision</h3><ol><li><h4>Le joueur fautif a gagné le pli de la renonce</h4><p>Transférer ce pli et, si son camp en gagne au moins un ensuite, un pli ultérieur.</p></li><li><h4>Le joueur fautif n’a pas gagné ce pli</h4><p>Si son camp a remporté le pli de la renonce ou au moins un pli suivant, transférer un pli ; sinon aucun transfert automatique.</p></li><li><h4>Après calcul</h4><p>Vérifier les exclusions de 64B et le dommage résiduel. Si les transferts ne réparent pas le préjudice, établir une marque ajustée (64C).</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>64B exclut notamment le cas d’aucun pli remporté après ou lors de la renonce, récidive du même joueur dans la même couleur, défaut de jouer une carte pénalisée ou du mort, découverte tardive après une annonce du camp non fautif à la donne suivante ou la fin du tour, douzième pli, renonces consommées des deux camps, correction 62C3. Un pli gagné par le mort ne compte pas comme gagné par le déclarant pour 64A. En présence de renonces des deux camps, reconstruire le résultat probable en l’absence de renonces (64C2b).</p></div></details>
+  <section class="example" aria-labelledby="renonce-consommee-example"><h3 id="renonce-consommee-example">Exemple</h3><p>Est renonce au 5e pli, que son partenaire Ouest gagne. EO remportent encore deux plis. Un pli est transféré automatiquement, sous réserve des exceptions ; ce n’est pas deux, car Est lui-même n’a pas remporté le pli de la renonce.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-40-a-64-183999">Code international — lois 40 à 64</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="carte-penalisee-nature" data-title="Carte exposée : principale ou secondaire ?" data-laws="49–50" data-group="Jeu de la carte" aria-labelledby="carte-penalisee-nature-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 07</span><span>Jeu de la carte</span><span class="law-tag">Lois 49–50</span></div>
+    <div class="sheet-title-row"><h2 id="carte-penalisee-nature-title" tabindex="-1">Carte exposée : principale ou secondaire ?</h2><button class="button button-quiet print-sheet" data-print-sheet="carte-penalisee-nature" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Identifier le propriétaire, le rang, le mode d’exposition et si le partenaire a pu voir la carte. Garder la carte exposée jusqu’à décision. Ne pas confondre carte déjà jouée (45), attaque prématurée (57) et carte exposée (49).</p></div>
+  <section class="decisions" aria-labelledby="carte-penalisee-nature-decision"><h3 id="carte-penalisee-nature-decision">Décision</h3><ol><li><h4>Carte secondaire</h4><p>Une seule petite carte (rang inférieur au Valet), exposée accidentellement, devient secondaire. Le défenseur ne peut jouer une autre petite carte de la même couleur avant celle-ci, mais peut jouer un honneur. Pas de restriction d’attaque pour le partenaire.</p></li><li><h4>Carte principale</h4><p>Un honneur exposé, une carte issue d’un jeu délibéré ou toute carte lorsque plusieurs sont pénalisées. Jouer à la première occasion légale. Fournir à la couleur ou respecter une autre obligation prime.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>La main du déclarant et celle du mort ne peuvent contenir de cartes pénalisées (48). Des cartes nommées par un défenseur comme présentes dans sa main peuvent relever de 49. Vérifier les exceptions 47E, 68. L’information et le dommage se traitent conformément aux dispositions précises de 50C, 50E et 16C, notamment lorsque la carte est reprise.</p></div></details>
+  <section class="example" aria-labelledby="carte-penalisee-nature-example"><h3 id="carte-penalisee-nature-example">Exemple</h3><p>Ouest laisse tomber accidentellement son ♦6 seul. Carte secondaire ; il peut jouer ♦R avant ♦6, mais pas ♦4. S’il laisse tomber simultanément deux cartes visibles, toutes les cartes déclarées pénalisées sont principales.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-40-a-64-183999">Code international — lois 40 à 64</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="cartes-penalisees-options" data-title="Carte(s) pénalisée(s) : choix du déclarant" data-laws="50–51 (et 52)" data-group="Jeu de la carte" aria-labelledby="cartes-penalisees-options-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 08</span><span>Jeu de la carte</span><span class="law-tag">Lois 50–51 (et 52)</span></div>
+    <div class="sheet-title-row"><h2 id="cartes-penalisees-options-title" tabindex="-1">Carte(s) pénalisée(s) : choix du déclarant</h2><button class="button button-quiet print-sheet" data-print-sheet="cartes-penalisees-options" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Repérer à qui appartient la carte principale et qui doit jouer ou attaquer. Le partenaire du fautif attend le choix du déclarant avant d’attaquer.</p></div>
+  <section class="decisions" aria-labelledby="cartes-penalisees-options-decision"><h3 id="cartes-penalisees-options-decision">Décision</h3><ol><li><h4>Le fautif doit jouer</h4><p>Une carte principale est jouée dès que cela est légal. Si plusieurs peuvent être jouées, le déclarant en désigne une.</p></li><li><h4>Le partenaire attaque, une couleur pénalisée</h4><p>Le déclarant peut imposer ou interdire cette couleur ; reprendre alors les cartes pénalisées de cette couleur. L’interdiction subsiste tant que le partenaire garde la main. Il peut aussi n’exercer aucune restriction : les cartes restent pénalisées et les options sont renouvelées si le partenaire conserve la main.</p></li><li><h4>Plusieurs couleurs pénalisées</h4><p>Le déclarant peut imposer une des couleurs ou en interdire une ou plusieurs. Reprendre les cartes de la couleur concernée ; conserver les autres. Sans restriction, les cartes restent exposées.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Si l’attaque exigée est impossible, jouer une autre carte légale conformément à 59. 52 traite le non-respect : le déclarant peut accepter la carte irrégulière (obligatoirement s’il a déjà joué ensuite) et la carte pénalisée reste exposée ; s’il refuse, remplacer par la carte imposée et la carte retirée devient principale. Une carte reprise sur choix du déclarant devient une information non autorisée pour le partenaire ; après qu&#x27;une carte pénalisée a été jouée, les circonstances de son exposition deviennent non autorisées pour le partenaire. Examiner le dommage lié à la carte exposée selon 50E4.</p></div></details>
+  <section class="example" aria-labelledby="cartes-penalisees-options-example"><h3 id="cartes-penalisees-options-example">Exemple</h3><p>Ouest possède ♣D et ♥9, deux cartes principales. Est est en main. Le déclarant interdit Trèfle : Ouest reprend ♣D, ♥9 reste pénalisé ; Est ne peut attaquer Trèfle tant qu’il garde la main.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-40-a-64-183999">Code international — lois 40 à 64</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="entame-hors-tour" data-title="Le mauvais défenseur entame face visible" data-laws="41, 53–54, 50" data-group="Jeu de la carte" aria-labelledby="entame-hors-tour-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 09</span><span>Jeu de la carte</span><span class="law-tag">Lois 41, 53–54, 50</span></div>
+    <div class="sheet-title-row"><h2 id="entame-hors-tour-title" tabindex="-1">Le mauvais défenseur entame face visible</h2><button class="button button-quiet print-sheet" data-print-sheet="entame-hors-tour" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Faire cesser l’étalement. Repérer le déclarant présumé, l’entameur attendu, la carte visible et les cartes éventuellement vues. Si le bon entameur a déjà posé une carte cachée, il la reprend.</p></div>
+  <section class="decisions" aria-labelledby="entame-hors-tour-decision"><h3 id="entame-hors-tour-decision">Décision</h3><ol><li><h4>Le déclarant devient le mort</h4><p>Il peut choisir d’étaler sa main ; son partenaire devient alors déclarant. L’étalement d’une ou plusieurs de ses cartes entraîne l’étalement complet.</p></li><li><h4>Il accepte et reste déclarant</h4><p>Le mort s’étale normalement ; la seconde carte est jouée de la main du déclarant. S’il joue cette seconde carte du mort, elle ne peut être retirée sauf renonce. S’il a pu voir une carte du mort, il doit accepter, sauf exposition pendant les annonces (24).</p></li><li><h4>Il refuse l’entame</h4><p>L’entame irrégulière devient carte pénalisée principale. Le défenseur normalement à l’entame subit les choix prévus par 50D2 : imposer la couleur, l’interdire ou ne pas restreindre.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Distinguer une entame encore cachée, une entame face visible, et une erreur provenant d’une instruction erronée d’un adversaire (47E1). Une entame tentée par le camp du déclarant relève de 24. En cours de jeu, voir 53, 55–56 ; à la 13e levée, attaque hors tour annulée. Avec écrans, voir fiche dédiée, règlement de compétition.</p></div></details>
+  <section class="example" aria-labelledby="entame-hors-tour-example"><h3 id="entame-hors-tour-example">Exemple</h3><p>Sud déclare 3SA. Est entame ♥V face visible, alors qu’Ouest devait entamer. Sud refuse : ♥V reste carte pénalisée principale d’Est et Sud choisit les restrictions éventuelles sur l’entame d’Ouest.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-40-a-64-183999">Code international — lois 40 à 64</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="changement-declaration" data-title="Un joueur veut changer son annonce" data-laws="25" data-group="Annonces" aria-labelledby="changement-declaration-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 10</span><span>Annonces</span><span class="law-tag">Lois 25</span></div>
+    <div class="sheet-title-row"><h2 id="changement-declaration-title" tabindex="-1">Un joueur veut changer son annonce</h2><button class="button button-quiet print-sheet" data-print-sheet="changement-declaration" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Ne pas permettre un remplacement spontané. Établir la première intention réelle, la position du partenaire et si la période des annonces est encore ouverte.</p></div>
+  <section class="decisions" aria-labelledby="changement-declaration-decision"><h3 id="changement-declaration-decision">Décision</h3><ol><li><h4>Erreur de geste ou de parole</h4><p>Si la déclaration ne correspond pas à l’intention du joueur et que son partenaire n’a pas déclaré ensuite, la déclaration réellement voulue peut la remplacer tant que la période des annonces n’est pas terminée. Pas de restriction d’attaque au titre de 26.</p></li><li><h4>L’annonce était voulue au moment de la faire</h4><p>Une distraction, un changement d’avis ou une erreur d’évaluation n’est pas une erreur mécanique. Si le joueur tente une substitution non permise, l’adversaire de gauche peut l’accepter, notamment en déclarant volontairement sur elle ; sinon annuler la substitution et conserver l’annonce initiale.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Si un changement est autorisé, l’adversaire de gauche peut également reprendre sa déclaration consécutive ; traiter l’information selon 16C. Une irrégularité retirée peut entraîner 26, sauf dans la correction autorisée prévue par 25A.</p></div></details>
+  <section class="example" aria-labelledby="changement-declaration-example"><h3 id="changement-declaration-example">Exemple</h3><p>Sud veut ouvrir 1♥ mais sort le carton 1♦ par erreur. Nord n’a pas encore parlé. Si l’arbitre établit que 1♥ était bien l’intention au moment du geste, il autorise 1♥. Si Sud avait choisi 1♦ puis s’en ravise, ce n’est pas une correction mécanique.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-17-a-39-183998">Code international — lois 17 à 39</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="arbitrage-ecrans" data-title="Arbitrer une annonce avec écran" data-laws="RNC FFB 85–92, 94–95 (2026)" data-group="Écrans" aria-labelledby="arbitrage-ecrans-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 11</span><span>Écrans</span><span class="law-tag">RNC FFB 85–92, 94–95 (2026)</span></div>
+    <div class="sheet-title-row"><h2 id="arbitrage-ecrans-title" tabindex="-1">Arbitrer une annonce avec écran</h2><button class="button button-quiet print-sheet" data-print-sheet="arbitrage-ecrans" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Distinguer ce qui est connu de chaque côté de l’écran. Relever si le chariot a franchi le guichet et qui l’a transféré. Éviter les échanges audibles par le partenaire.</p></div>
+  <section class="decisions" aria-labelledby="arbitrage-ecrans-decision"><h3 id="arbitrage-ecrans-decision">Décision</h3><ol><li><h4>Le chariot n’a pas traversé</h4><p>Pour les incidents visés par 90.4 (lois 25–32 et 35–39), le voisin signale l’erreur et fait venir l’arbitre. Rectifier sans pénalité et sans possibilité d’acceptation, sans informer inutilement le côté opposé.</p></li><li><h4>Le chariot a traversé involontairement</h4><p>Appliquer la loi ordinaire concernée. Si le voisin du fautif a fait passer le chariot sans remarquer l’irrégularité, il a accepté celle-ci pour son camp dans les cas où elle était légalement acceptable. Une déclaration inadmissible ne devient pas valable. Si transfert délibéré, examiner 72C.</p></li><li><h4>Explications et tempo</h4><p>Chaque partenaire alerte son propre voisin, sans informer le partenaire. Les questions et réponses sont écrites. Traiter les différences de tempo selon 94–95 ; ne pas signaler le tempo du voisin pendant les annonces, sauf autre irrégularité nécessitant l’appel.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>La loi 25 reste applicable après le transfert (art. 91, sous réserve de 90.4.2). Art. 90.1 : le mort peut signaler en premier une carte prématurément exposée par un défenseur. Nombre incorrect de cartes : appliquer le régime spécifique 90.2. Une information passée de façon audible peut être non autorisée pour son propre camp (89). Le seuil de 20 secondes est un repère de transfert, pas un droit automatique à réparation : lire 94–95 ensemble et évaluer le contexte. Questions en jeu de la carte par écrit au voisin, guichet fermé ; avant la fin du jeu aucun joueur ne demande à son partenaire si l’adversaire a alerté ni comment il a expliqué (88.2). Applicabilité limitée aux compétitions FFB avec écrans ; vérifier conditions particulières.</p></div></details>
+  <section class="example" aria-labelledby="arbitrage-ecrans-example"><h3 id="arbitrage-ecrans-example">Exemple</h3><p>Nord met une enchère insuffisante sur le chariot. Est la remarque avant que Nord ne transfère le chariot vers Sud et Ouest. Il appelle discrètement l’arbitre : l’erreur est corrigée et l’autre côté n’en est pas avisé, sauf nécessité réglementaire.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-orleanais-bridge.club.ffbridge.fr/document-download/6aec5f129e752_RNCjuillet2026.pdf#page=52">Règlement national des compétitions FFB — écrans</a><span> · Édition juillet 2026 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="jeu-premature" data-title="Un défenseur joue avant son partenaire" data-laws="57 (et 59)" data-group="Jeu de la carte" aria-labelledby="jeu-premature-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 12</span><span>Jeu de la carte</span><span class="law-tag">Lois 57 (et 59)</span></div>
+    <div class="sheet-title-row"><h2 id="jeu-premature-title" tabindex="-1">Un défenseur joue avant son partenaire</h2><button class="button button-quiet print-sheet" data-print-sheet="jeu-premature" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Ne pas laisser finir le pli. Identifier qui devait fournir, si la carte vise le pli actuel ou le suivant, et si le déclarant a déjà joué des deux mains.</p></div>
+  <section class="decisions" aria-labelledby="jeu-premature-decision"><h3 id="jeu-premature-decision">Décision</h3><ol><li><h4>Avant que son partenaire ait joué</h4><p>La carte irrégulière devient pénalisée principale. Le déclarant décide d’une contrainte pour le partenaire : plus haute carte ou plus basse carte de la couleur demandée, jeu d’une autre couleur précisée, ou interdiction d’une autre couleur précisée.</p></li><li><h4>Au tour de l’adversaire de droite du défenseur</h4><p>Si ce défenseur joue prématurément sans attaquer, la carte doit être jouée à son tour si elle est légale ; sinon elle devient pénalisée principale. Examiner 16.</p></li><li><h4>Contrainte impossible</h4><p>Si le partenaire ne peut légalement la respecter, il joue n’importe quelle carte autorisée (59).</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Pas de faute du défenseur avant son partenaire si le déclarant a déjà joué des deux mains, ou si le mort a prématurément choisi de lui-même une carte ou suggéré illégalement un jeu. La carte du mort doit avoir été appelée ou désignée pour être réputée jouée. Jeu prématuré du déclarant (hors attaque) : une carte légale jouée est maintenue.</p></div></details>
+  <section class="example" aria-labelledby="jeu-premature-example"><h3 id="jeu-premature-example">Exemple</h3><p>Ouest attaque ♦4 ; le déclarant joue du mort, mais Ouest sort déjà une carte pour le pli suivant avant qu’Est ait fourni. Elle devient principale ; Sud peut imposer à Est de jouer son plus petit Carreau, s’il en possède.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-40-a-64-183999">Code international — lois 40 à 64</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="carte-exposee-annonces" data-title="Une carte est montrée pendant les annonces" data-laws="24" data-group="Annonces" aria-labelledby="carte-exposee-annonces-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 13</span><span>Annonces</span><span class="law-tag">Lois 24</span></div>
+    <div class="sheet-title-row"><h2 id="carte-exposee-annonces-title" tabindex="-1">Une carte est montrée pendant les annonces</h2><button class="button button-quiet print-sheet" data-print-sheet="carte-exposee-annonces" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Repérer si la carte a pu être vue par le partenaire du fautif, son rang, le nombre de cartes et si elle a été prématurément attaquée. Ne pas la remettre aussitôt dans la main.</p></div>
+  <section class="decisions" aria-labelledby="carte-exposee-annonces-decision"><h3 id="carte-exposee-annonces-decision">Décision</h3><ol><li><h4>Une seule petite carte, non attaquée</h4><p>Elle reste visible jusqu’à la fin des annonces. Aucune obligation supplémentaire de Passe à ce stade.</p></li><li><h4>Un honneur, une attaque prématurée ou plusieurs cartes</h4><p>Les cartes restent visibles et le partenaire du fautif doit passer à sa prochaine occasion de déclarer.</p></li><li><h4>À la fin des annonces</h4><p>Si le fautif est déclarant ou mort, il reprend ses cartes. S’il est en défense, elles deviennent pénalisées, selon 50 et 51.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>L’information des cartes exposées profite licitement aux adversaires et ne doit pas être exploitée par le camp fautif. Examiner 16C, et 72C pour le dommage lié au Passe imposé. Un jeu accidentel après le début du jeu peut relever d’une autre loi : confirmer la phase exacte.</p></div></details>
+  <section class="example" aria-labelledby="carte-exposee-annonces-example"><h3 id="carte-exposee-annonces-example">Exemple</h3><p>Au premier tour d’annonces, Est laisse voir seul son ♠V. Il reste sur la table ; Ouest doit passer une fois, à son prochain tour de parole. Si Est finit défenseur, le Valet devient une carte pénalisée principale.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-17-a-39-183998">Code international — lois 17 à 39</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="cartes-simultanees" data-title="Deux cartes sont jouées en même temps" data-laws="58, 47, 50, 67" data-group="Jeu de la carte" aria-labelledby="cartes-simultanees-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 14</span><span>Jeu de la carte</span><span class="law-tag">Lois 58, 47, 50, 67</span></div>
+    <div class="sheet-title-row"><h2 id="cartes-simultanees-title" tabindex="-1">Deux cartes sont jouées en même temps</h2><button class="button button-quiet print-sheet" data-print-sheet="cartes-simultanees" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Identifier si les cartes viennent de deux joueurs ou de la même main, combien de faces étaient visibles et si les camps ont déjà joué au pli suivant.</p></div>
+  <section class="decisions" aria-labelledby="cartes-simultanees-decision"><h3 id="cartes-simultanees-decision">Décision</h3><ol><li><h4>Deux joueurs</h4><p>Le jeu simultané avec le jeu légal de l’autre joueur est traité comme s’il lui avait immédiatement succédé.</p></li><li><h4>Une seule main, une face visible</h4><p>La carte montrée est celle du pli. Les cartes restées cachées sont reprises sans autre rectification.</p></li><li><h4>Une seule main, plusieurs faces visibles</h4><p>Le propriétaire désigne la carte jouée ; en défense, chaque autre carte exposée devient pénalisée. Un adversaire ayant joué après la carte reprise peut reprendre et remplacer la sienne ; examiner 16C.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Si l’erreur n’est remarquée qu’après que les deux camps ont joué pour le pli suivant, passer à la loi 67 relative au pli défectueux. Une carte pénalisée est ensuite traitée sous 50 ; si plusieurs cartes sont pénalisées simultanément, toutes sont principales.</p></div></details>
+  <section class="example" aria-labelledby="cartes-simultanees-example"><h3 id="cartes-simultanees-example">Exemple</h3><p>Est joue simultanément ♠3 et ♠5 ; seule la face du ♠5 était visible. Le ♠5 est la carte jouée, le ♠3 revient dans la main sans pénalité de carte.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-40-a-64-183999">Code international — lois 40 à 64</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="declaration-comparable" data-title="Le remplacement d’une annonce est-il comparable ?" data-laws="23 (et 27, 30–32)" data-group="Annonces" aria-labelledby="declaration-comparable-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 15</span><span>Annonces</span><span class="law-tag">Lois 23 (et 27, 30–32)</span></div>
+    <div class="sheet-title-row"><h2 id="declaration-comparable-title" tabindex="-1">Le remplacement d’une annonce est-il comparable ?</h2><button class="button button-quiet print-sheet" data-print-sheet="declaration-comparable" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Comparer les significations convenues de la déclaration retirée et de celle de remplacement. Ne pas se fonder seulement sur la main du joueur ou sur l’identité des symboles.</p></div>
+  <section class="decisions" aria-labelledby="declaration-comparable-decision"><h3 id="declaration-comparable-decision">Décision</h3><ol><li><h4>Sens proche</h4><p>Le remplacement exprime la même idée ou un sens suffisamment voisin de celui de l’annonce irrégulière.</p></li><li><h4>Information plus précise</h4><p>Le remplacement restreint l’ensemble des mains ou significations déjà annoncées sans apporter de possibilités étrangères à cet ensemble.</p></li><li><h4>Fonction identique</h4><p>L’objectif conventionnel du remplacement correspond à celui de la déclaration initiale (par exemple même type de question au partenaire).</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Un seul des trois critères suffit ; l’arbitre apprécie au regard des ententes de la paire et de la situation. Le défaut de comparabilité entraîne les conséquences prévues par la loi de l’incident concerné, pas une sanction unique. Quand le remplacement comparable permet la poursuite, examiner à la fin un dommage lié à l’irrégularité initiale (23C, 12C).</p></div></details>
+  <section class="example" aria-labelledby="declaration-comparable-example"><h3 id="declaration-comparable-example">Exemple</h3><p>La déclaration retirée promettait, selon les accords, au moins quatre Cœurs et 8–12 points. Un remplacement en promet au moins quatre et 10–12 points, sans autre condition incompatible. Ce peut être un sous-ensemble comparable ; vérifier les accords et le contexte avant de conclure.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-17-a-39-183998">Code international — lois 17 à 39</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="retrait-restrictions-attaque" data-title="Annonce retirée : restreindre une attaque ?" data-laws="26 (23, 16C, 59)" data-group="Annonces" aria-labelledby="retrait-restrictions-attaque-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 16</span><span>Annonces</span><span class="law-tag">Lois 26 (23, 16C, 59)</span></div>
+    <div class="sheet-title-row"><h2 id="retrait-restrictions-attaque-title" tabindex="-1">Annonce retirée : restreindre une attaque ?</h2><button class="button button-quiet print-sheet" data-print-sheet="retrait-restrictions-attaque" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Identifier le fautif, la déclaration finale à ce tour et sa comparabilité. Vérifier si le fautif devient défenseur, puis à quel moment son partenaire est en main.</p></div>
+  <section class="decisions" aria-labelledby="retrait-restrictions-attaque-decision"><h3 id="retrait-restrictions-attaque-decision">Décision</h3><ol><li><h4>Remplacement comparable</h4><p>Aucune restriction d’attaque pour le camp du fautif au titre de 26. Reste la possibilité d’examiner un dommage selon 23C.</p></li><li><h4>Non comparable et fautif devenu défenseur</h4><p>À la première occasion d’attaquer du partenaire du fautif, le déclarant peut lui interdire une seule couleur qui n’a pas été spécifiée dans les annonces légales du fautif. L’interdiction dure tant que ce partenaire reste en main.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Ce droit n’est pas celui d’imposer une attaque ni d’interdire plusieurs couleurs. Ne pas le confondre avec 50D/51 sur les cartes pénalisées. Il dépend des dispositions de la loi initiale, notamment l’absence de restriction prévue par 25A ou 27B1. Si le partenaire ne peut respecter l’interdiction, examiner 59. Information non autorisée et dommage : 16C, 72C selon le cas.</p></div></details>
+  <section class="example" aria-labelledby="retrait-restrictions-attaque-example"><h3 id="retrait-restrictions-attaque-example">Exemple</h3><p>Un défenseur a remplacé une annonce retirée par une déclaration non comparable. Les annonces légales de ce défenseur ont spécifié Pique. Quand son partenaire obtient la main pour la première fois, le déclarant peut lui interdire Trèfle, s’il n’a pas été spécifié, mais pas Pique.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-17-a-39-183998">Code international — lois 17 à 39</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="entame-hors-tour-ecran" data-title="Entame du mauvais côté avec écran" data-laws="RNC FFB 93 (2026), 54, 72C" data-group="Écrans" aria-labelledby="entame-hors-tour-ecran-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 17</span><span>Écrans</span><span class="law-tag">RNC FFB 93 (2026), 54, 72C</span></div>
+    <div class="sheet-title-row"><h2 id="entame-hors-tour-ecran-title" tabindex="-1">Entame du mauvais côté avec écran</h2><button class="button button-quiet print-sheet" data-print-sheet="entame-hors-tour-ecran" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Vérifier si le guichet est ouvert, qui l’a ouvert, qui pouvait voir la mauvaise entame et si une seconde entame est déjà face visible. Le voisin du défenseur doit tenter d’empêcher l’erreur.</p></div>
+  <section class="decisions" aria-labelledby="entame-hors-tour-ecran-decision"><h3 id="entame-hors-tour-ecran-decision">Décision</h3><ol><li><h4>Guichet encore fermé</h4><p>Retirer l’entame hors tour sans autre rectification.</p></li><li><h4>Guichet ouvert, une mauvaise entame face visible</h4><p>Si un défenseur ou le joueur du camp déclarant qui ne pouvait pas voir cette entame a ouvert, appliquer la loi 54. Si c’est le joueur du camp déclarant qui pouvait la voir, l’entame est acceptée et le déclarant présumé reste déclarant ; examiner un avantage prévisible selon 72C.</p></li><li><h4>Deux entames face visible</h4><p>La carte du défenseur qui ne devait pas entamer devient une carte pénalisée principale. Une carte exposée par le camp du déclarant relève de 48.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>Ne pas transposer mécaniquement les procédures sans écran. Il s’agit du RNC FFB en vigueur identifié juillet 2026 ; vérifier si des conditions particulières s’appliquent à l’épreuve.</p></div></details>
+  <section class="example" aria-labelledby="entame-hors-tour-ecran-example"><h3 id="entame-hors-tour-ecran-example">Exemple</h3><p>Sud déclare. Est, du côté de Nord, entame hors tour ; le guichet est encore fermé et Nord empêche son ouverture. Est reprend la carte sans autre rectification. Variante : Nord ouvre malgré la mauvaise entame visible de son côté, Sud reste déclarant et celle-ci est acceptée, sous réserve de 72C.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-orleanais-bridge.club.ffbridge.fr/document-download/6aec5f129e752_RNCjuillet2026.pdf#page=52">Règlement national des compétitions FFB — écrans</a><span> · Édition juillet 2026 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article>
+<article class="sheet" id="explication-ou-application" data-title="La paire s’est trompée : annonce ou explication ?" data-laws="20–21, 40, 75" data-group="Annonces" aria-labelledby="explication-ou-application-title">
+  <header class="sheet-head">
+    <div class="sheet-kicker"><span>Fiche 18</span><span>Annonces</span><span class="law-tag">Lois 20–21, 40, 75</span></div>
+    <div class="sheet-title-row"><h2 id="explication-ou-application-title" tabindex="-1">La paire s’est trompée : annonce ou explication ?</h2><button class="button button-quiet print-sheet" data-print-sheet="explication-ou-application" type="button">Imprimer cette fiche</button></div>
+  </header>
+  <div class="first-action"><h3>Premier réflexe</h3><p>Recueillir séparément les explications des joueurs, consulter la fiche de conventions et les preuves d’accord. Distinguer ce qui a été convenu de ce qui a effectivement été annoncé.</p></div>
+  <section class="decisions" aria-labelledby="explication-ou-application-decision"><h3 id="explication-ou-application-decision">Décision</h3><ol><li><h4>Accord expliqué avec précision, annonce mal appliquée</h4><p>Une erreur d’application du système n’est pas en elle-même une information erronée aux adversaires. L’explication ne doit pas être modifiée pour correspondre à la main. Le résultat est maintenu sous réserve des autres irrégularités démontrées (notamment utilisation d’information non autorisée).</p></li><li><h4>Accord expliqué inexactement</h4><p>Information erronée. L’auteur de l’explication appelle l’arbitre avant l’entame visible s’il a découvert son erreur, ou durant le jeu s’il la découvre alors. Le partenaire ne corrige pas pendant les annonces : déclarant/mort, corriger après le Passe final ; défenseur, après le jeu. Examiner 21B, 47E2 et dommage.</p></li><li><h4>Aucun accord commun établi</h4><p>Les adversaires avaient le droit de connaître cette absence d’accord. Appliquer 21B et reconstruire le résultat probable avec l’information adéquate. En l’absence de preuves contraires, 21B1(b) conduit à présumer une explication erronée plutôt qu’une annonce mal appliquée.</p></li></ol></section>
+  <details class="nuances"><summary>Points de vigilance et cas particuliers</summary><div class="details-body"><p>L’écart entre l&#x27;annonce et l’explication entendue est une information non autorisée pour le joueur ; il ne peut en tirer avantage. Distinguer accord explicite et entente implicite issue de la pratique de la paire. Si l’explication a lésé les adversaires, évaluer la marque ajustée selon 75D3. Avec écran, les explications sont données séparément selon RNC 92 ; vérifier les informations qui ont réellement été transmises de chaque côté.</p></div></details>
+  <section class="example" aria-labelledby="explication-ou-application-example"><h3 id="explication-ou-application-example">Exemple</h3><p>Une paire joue 2♦ Texas Cœur sur 1SA. Sud répond 2♦ en pensant à une convention différente et Nord explique correctement le Texas : erreur d’application. À l’inverse, si leur accord est Texas Cœur et que Nord explique 2♦ naturel aux adversaires, l’explication est erronée ; analyser le dommage éventuel.</p></section>
+  <footer class="sheet-source"><span>Références : </span><a href="https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-65-a-93-184000">Code international — lois 65 à 93</a><span> · Code 2017 · </span><a href="https://www.worldbridge.org/regulations/2017-laws-of-duplicate-bridge/">Code WBF</a><span class="source-date"> · Revue documentaire : 23 décembre 2026</span></footer>
+</article></section>
+  <section id="patton" class="patton" aria-labelledby="patton-title"><p class="eyebrow">Documents de tournoi</p><h2 id="patton-title">Patton suisse</h2><p>Les deux feuilles de route d’origine restent accessibles dans leur format SVG.</p><ul><li><a href="00_Patton_Suisse_Feuille_de_route.svg">Feuille de route Patton suisse</a></li><li><a href="Patton_Suisse_FDR_B.svg">Patton suisse — FDR B</a></li></ul></section>
+  <footer class="site-footer"><p>REF · aide-mémoire pratique. Les textes réglementaires et les conditions propres à l’épreuve restent applicables.</p><a href="#contenu">Retour en haut</a></footer>
 </main>
-
-
-<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" onclick="event.stopPropagation();navLightbox(-1)">‹</button>
-  <div class="lightbox-track" id="lightbox-track" onclick="if(event.target===this)closeLightbox()">
-    <img class="lightbox-img" id="lightbox-img-a" src="" alt="">
-    <img class="lightbox-img" id="lightbox-img-b" src="" alt="" style="opacity:0;pointer-events:none">
-  </div>
-  <button class="lightbox-nav lightbox-next" id="lightbox-next" onclick="event.stopPropagation();navLightbox(1)">›</button>
-  <div class="lightbox-name" id="lightbox-name"></div>
-</div>
-
-<script>
-const OWNER='CapGui13';
-const REPO='REF';
-const FALLBACK=[
-'00_Patton_Suisse_Feuille_de_route.svg',
-'Patton_Suisse_FDR_B.svg',
-'01_Passe_hors_tour_Loi_30.png',
-'02_Enchere_hors_tour_Loi_31.png',
-'03_X_XX_hors_tour_Loi_32.png',
-'04_Enchere_insuffisante_Loi_27.png',
-'05_Renonce_Lois_62_63.png',
-'06_Renonce_consommee_Loi_64.png',
-'07_Cartes_penalisees_Lois_49_50.png',
-'08_Cartes_penalisees_Lois_50_51.png',
-'09_Entame_hors_tour_Lois_53_54.png',
-'10_Changement_de_declaration_Loi_25.png',
-'Arbitrage avec écrans.png',
-'Attaque et jeu prématuré (loi 57).png',
-'Carte exposée pendant les annonces (loi 24).png',
-'Cartes simultanées (loi 58).png',
-'Déclaration comparable (loi 23).png',
-"Déclaration retirée, pénalités d'attaque (loi 26).png",
-'Entame HT avec écran.png',
-"Erreur d'application ou d'explication (lois 40 & 75).png"
-];
-
-let files=[];
-let current=0;
-
-function rawUrl(name){
-  return 'https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/'+encodeURIComponent(name).replace(/%2F/g,'/');
-}
-function esc(s){
-  return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});
-}
-function naturalSort(a,b){
-  const priority=function(name){
-    if(name==='00_Patton_Suisse_Feuille_de_route.svg') return 0;
-    if(name==='Patton_Suisse_FDR_B.svg') return 1;
-    const m=name.match(/^\d+/);
-    return m ? 100+parseInt(m[0],10) : 999;
-  };
-  const pa=priority(a), pb=priority(b);
-  if(pa!==pb)return pa-pb;
-  return a.localeCompare(b,'fr',{numeric:true,sensitivity:'base'});
-}
-function cleanName(name){
-  if(name==='Patton_Suisse_FDR_B.svg') return 'Patton Suisse FDR B';
-  let s=name.replace(/\.(png|svg)$/i,'').replace(/^\d+[_ -]*/,'').replace(/_/g,' ');
-  s=s.replace(/\s+/g,' ').trim();
-  return s;
-}
-function splitLabel(name){
-  const title=cleanName(name);
-  const m=title.match(/^(.*?)(?:\s*[-–—,]?\s*)(\(?lois?\s+[\d &]+\)?)$/i);
-  if(m)return {title:m[1].trim(),law:m[2].replace(/^\(/,'').replace(/\)$/,'')};
-  return {title:title,law:''};
-}
-function renderList(){
-  document.getElementById('count').textContent=files.length;
-  const list=document.getElementById('list');
-  list.innerHTML=files.map(function(f,i){
-    const x=splitLabel(f.name);
-    return '<div class="file-item" onclick="openLightbox('+i+')">'+
-      '<div class="file-icon">🔍</div>'+
-      '<div class="file-text"><div class="file-name">'+esc(x.title)+'</div>'+
-      (x.law?'<div class="file-law">'+esc(x.law)+'</div>':'')+
-      '</div><div class="chev">›</div></div>';
-  }).join('');
-}
-async function loadFiles(){
-  try{
-    const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/');
-    if(!r.ok)throw new Error('GitHub '+r.status);
-    const data=await r.json();
-    files=data.filter(function(f){
-      return f.type==='file' && /\.(png|svg)$/i.test(f.name);
-    }).map(function(f){
-      return {name:f.name,url:f.download_url||rawUrl(f.name)};
-    }).sort(function(a,b){return naturalSort(a.name,b.name)});
-    if(!files.length)throw new Error('Aucune image');
-  }catch(e){
-    files=FALLBACK.map(function(name){return {name:name,url:rawUrl(name)}});
-  }
-  renderList();
-}
-let lightboxIdx=0;
-function imgA(){return document.getElementById('lightbox-img-a')}
-function imgB(){return document.getElementById('lightbox-img-b')}
-function lbUpdate(i){
-  document.getElementById('lightbox-name').textContent=cleanName(files[i].name);
-  document.getElementById('lightbox-prev').style.visibility=i>0?'visible':'hidden';
-  document.getElementById('lightbox-next').style.visibility=i<files.length-1?'visible':'hidden';
-}
-function resetSlots(){
-  const a=imgA(),b=imgB();
-  a.style.transition='none';a.style.transform='';a.style.opacity='1';
-  b.style.transition='none';b.style.transform='';b.style.opacity='0';b.src='';
-}
-function openLightbox(i){
-  lightboxIdx=i;resetSlots();imgA().src=files[i].url;lbUpdate(i);
-  const lb=document.getElementById('lightbox');void lb.offsetWidth;lb.classList.add('open');
-  document.body.style.overflow='hidden';
-}
-let _lbBusy=false;
-function navLightbox(dir){
-  if(_lbBusy)return;
-  const next=lightboxIdx+dir;if(next<0||next>=files.length)return;
-  _lbBusy=true;const a=imgA(),b=imgB();
-  b.src=files[next].url;b.style.transition='none';b.style.transform='translateX(0)';b.style.opacity='0';void b.offsetWidth;
-  a.style.transition='opacity .35s ease';a.style.opacity='0';
-  setTimeout(function(){
-    lightboxIdx=next;lbUpdate(next);resetSlots();imgA().src=files[next].url;
-    imgA().style.transition='none';imgA().style.opacity='0';void imgA().offsetWidth;
-    imgA().style.transition='opacity .35s ease';imgA().style.opacity='1';_lbBusy=false;
-  },370);
-}
-function closeLightbox(e){
-  if(e&&e.target!==e.currentTarget&&!e.target.classList.contains('lightbox-close'))return;
-  const lb=document.getElementById('lightbox');lb.classList.remove('open');
-  setTimeout(function(){
-    imgA().src='';imgB().src='';resetSlots();document.body.style.overflow='';
-  },230);
-}
-document.addEventListener('keydown',function(e){
-  if(!document.getElementById('lightbox').classList.contains('open'))return;
-  if(e.key==='ArrowLeft')navLightbox(-1);
-  if(e.key==='ArrowRight')navLightbox(1);
-  if(e.key==='Escape')closeLightbox();
-});
-loadFiles();
-</script>
 </body>
 </html>
