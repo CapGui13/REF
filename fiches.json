@@ -1,0 +1,418 @@
+[
+  {
+    "id": "passe-hors-tour",
+    "title": "Un joueur passe trop tôt",
+    "group": "Annonces",
+    "laws": "29–30",
+    "immediate": "Interrompre les annonces. Repérer le joueur qui avait la parole et le sens du Passe. Ne laisser personne le modifier spontanément.",
+    "decision": [
+      {
+        "label": "Le Passe est accepté",
+        "text": "L’adversaire de gauche du fautif déclare en acceptant le Passe : on poursuit sans rectification au titre du hors-tour. Sinon, annuler le Passe et rendre la parole au joueur prévu."
+      },
+      {
+        "label": "Refus : l’adversaire de droite devait parler",
+        "text": "Le fautif devra passer à sa prochaine occasion de déclarer. Son partenaire conserve son droit de parler."
+      },
+      {
+        "label": "Refus : le partenaire ou l’adversaire de gauche devait parler",
+        "text": "Dans le second cas, le fautif ne doit pas encore avoir déclaré. Le partenaire peut annoncer légalement mais sans exploiter l’information irrégulière. Le fautif peut annoncer à son tour : remplacement comparable, aucune rectification supplémentaire sous réserve de 23C ; sinon, le partenaire devra passer à sa prochaine occasion. Examiner 16C, 26B et 72C."
+      }
+    ],
+    "nuances": "Si le fautif a déjà déclaré avant de passer au tour de son adversaire de gauche, examiner la loi 25. Passe artificiel ou sur enchère artificielle du partenaire : loi 31. Le dommage éventuel reste à évaluer.",
+    "example": "Donneur Est. Sud passe avant Est. Ouest, adversaire de gauche de Sud, refuse ce Passe. Est ouvre 1♦ : Sud doit passer à son tour ; Nord n’est pas obligé de passer au sien.",
+    "source": "annonces"
+  },
+  {
+    "id": "enchere-hors-tour",
+    "title": "Une enchère est faite avant son tour",
+    "group": "Annonces",
+    "laws": "29–31",
+    "immediate": "Immobiliser la séquence. Identifier l’ordre normal des annonces, ce que signifie l’enchère prématurée et si le fautif a déjà parlé.",
+    "decision": [
+      {
+        "label": "Acceptation",
+        "text": "L’adversaire de gauche du fautif peut poursuivre en acceptant la déclaration. En l’absence d’acceptation, la retirer et rétablir l’ordre normal."
+      },
+      {
+        "label": "C’était au tour de l’adversaire de droite",
+        "text": "S’il passe, le fautif doit répéter son enchère, sans rectification si elle est légale. S’il annonce légalement autre chose, le fautif peut produire toute déclaration légale : si comparable, pas d’autre rectification sous réserve de 23C ; sinon son partenaire passe à sa prochaine occasion."
+      },
+      {
+        "label": "C’était au tour du partenaire ou de l’adversaire de gauche",
+        "text": "Pour ce dernier cas, seulement si le fautif n’a pas encore parlé. Le partenaire annonce librement sous 16C2 ; puis appliquer le critère de comparabilité au remplacement par le fautif à son tour."
+      }
+    ],
+    "nuances": "Si l’annonce répétée est illégale, traiter aussi cette irrégularité. Si déclaration hors tour artificielle, tenir compte des couleurs réellement montrées (29C). Au tour de l’adversaire de gauche après une déclaration antérieure, consulter 25. En cas de remplacement non comparable, vérifier 16C, 26B, 72C.",
+    "example": "Donneur Ouest. Nord ouvre 1♠ avant Ouest ; Est n’accepte pas. Ouest passe : Nord doit répéter son 1♠ légal.",
+    "source": "annonces"
+  },
+  {
+    "id": "contre-surcontre-hors-tour",
+    "title": "Contre ou surcontre avant son tour",
+    "group": "Annonces",
+    "laws": "29, 32, 36",
+    "immediate": "Vérifier la déclaration contrée ou surcontrée et la légalité intrinsèque de X ou XX. Identifier ensuite qui devait parler.",
+    "decision": [
+      {
+        "label": "Le X ou XX est inadmissible",
+        "text": "Un contre ou surcontre interdit par la loi 19 ne devient pas valable par acceptation. Traiter sous 36."
+      },
+      {
+        "label": "Le X ou XX est admissible, hors tour",
+        "text": "L’adversaire de gauche peut l’accepter. Sinon, annuler et rétablir le tour normal."
+      },
+      {
+        "label": "Après annulation",
+        "text": "Si l’adversaire de droite devait parler et passe, le fautif répète son X/XX, sauf inadmissibilité (36). S’il annonce autre chose, toute déclaration légale est possible : comparable = pas de rectification supplémentaire sous réserve de 23C ; sinon le partenaire passe à sa prochaine occasion. Si le partenaire devait parler, il annonce légalement sous 16C2 avant la décision de comparabilité au tour du fautif."
+      }
+    ],
+    "nuances": "Si un X/XX est produit au tour de l’adversaire de gauche après une déclaration antérieure du fautif, loi 25. Vérifier 16C, 26B et 72C quand non comparable. Ne pas traiter une inadmissibilité comme un simple hors-tour.",
+    "example": "Sud ouvre 1♥, Ouest passe. Sud contre son propre contrat avant que Nord parle : ce X est inadmissible, quel que soit l’accord supposé. Appliquer 36, pas une acceptation de convenance.",
+    "source": "annonces"
+  },
+  {
+    "id": "enchere-insuffisante",
+    "title": "L’enchère est trop basse",
+    "group": "Annonces",
+    "laws": "27",
+    "immediate": "Ne pas laisser le fautif augmenter son enchère de lui-même. Vérifier le palier, la dénomination qu’elle signifie et le tour de parole.",
+    "decision": [
+      {
+        "label": "Acceptation par l’adversaire de gauche",
+        "text": "Il peut poursuivre sur l’enchère insuffisante ; s’il déclare, son acceptation est acquise."
+      },
+      {
+        "label": "Refus : remplacement autorisé sans autre rectification",
+        "text": "La plus petite enchère suffisante montrant la même dénomination (27B1a) ou un remplacement comparable au sens de 23A (27B1b) permettent de poursuivre, sous réserve de l’examen du dommage."
+      },
+      {
+        "label": "Autre remplacement",
+        "text": "Une enchère suffisante ou un Passe oblige le partenaire à passer jusqu’à la fin des annonces. Un X/XX non comparable est annulé ; le fautif doit alors produire une déclaration permise et le partenaire est tenu de passer jusqu’à la fin."
+      }
+    ],
+    "nuances": "Une insuffisante hors tour relève de 31. Une correction spontanée suit les règles de 27C : l’adversaire conserve son droit d’acceptation de l’insuffisante initiale ; s’il la refuse, un remplacement prématuré légal reste en principe acquis. Un remplacement encore insuffisant peut aussi être accepté ; s’il est refusé, appliquer 27B3–4. En cas de remplacement restrictif, examiner 26B et 72C ; même après poursuite normale, 27D permet de réparer un dommage attribuable à l’infraction.",
+    "example": "Sud ouvre 1♠. Ouest, à son tour, dit 1♥. Nord refuse. Si 2♥ est la plus petite enchère suffisante montrant la même dénomination que 1♥, elle peut remplacer cette dernière sans autre rectification selon 27B1a.",
+    "source": "annonces"
+  },
+  {
+    "id": "renonce-a-corriger",
+    "title": "La renonce peut-elle être corrigée ?",
+    "group": "Jeu de la carte",
+    "laws": "61–63",
+    "immediate": "Suspendre le jeu. Identifier la couleur demandée ou la carte imposée, les cartes détenues et l’avancement du jeu. Ne pas faire rouvrir les plis sans autorisation.",
+    "decision": [
+      {
+        "label": "Non consommée : corriger",
+        "text": "Le fautif remplace sa carte irrégulière par une carte autorisée. Une carte retirée de la main cachée d’un défenseur devient une carte pénalisée principale. Pas de pénalité de carte pour le déclarant, le mort ou la carte déjà visible d’un défenseur, sous réserve de 43B2(b)."
+      },
+      {
+        "label": "Consommée : maintenir le pli",
+        "text": "Si le fautif ou son partenaire a joué ou désigné une carte pour le pli suivant, ou si les critères de revendication/concession de 63A s’appliquent, ne pas refaire le pli. Consulter 64 pour les transferts et le dommage."
+      }
+    ],
+    "nuances": "Le camp non fautif peut reprendre ses cartes jouées après l’erreur mais avant sa découverte. Le joueur fautif placé ensuite peut alors reprendre sa carte (pénalisée s’il défend). À la douzième levée, correction même si consommée avant rangement des quatre mains ; sur le même pli, deux renonces adverses se corrigent si seul un camp a joué pour le suivant (62C3). Vérifier exactement les conditions de revendication/concession 63A3–4. Information non autorisée : 16C.",
+    "example": "À la sixième levée, Est défausse ♣3 sur Cœur alors qu’il détient ♥7. Découverte avant qu’EO joue pour la suivante et sans revendication/concession : ♥7 remplace ♣3, qui devient une carte pénalisée principale.",
+    "source": "jeu"
+  },
+  {
+    "id": "renonce-consommee",
+    "title": "Renonce consommée : transférer des levées ?",
+    "group": "Jeu de la carte",
+    "laws": "63–64",
+    "immediate": "Établir le pli précis, le joueur ayant renoncé, le camp qui a remporté le pli et les plis ultérieurement gagnés. Vérifier d’abord que 63 rend la renonce consommée et qu’une exception de correction ne s’applique pas.",
+    "decision": [
+      {
+        "label": "Le joueur fautif a gagné le pli de la renonce",
+        "text": "Transférer ce pli et, si son camp en gagne au moins un ensuite, un pli ultérieur."
+      },
+      {
+        "label": "Le joueur fautif n’a pas gagné ce pli",
+        "text": "Si son camp a remporté le pli de la renonce ou au moins un pli suivant, transférer un pli ; sinon aucun transfert automatique."
+      },
+      {
+        "label": "Après calcul",
+        "text": "Vérifier les exclusions de 64B et le dommage résiduel. Si les transferts ne réparent pas le préjudice, établir une marque ajustée (64C)."
+      }
+    ],
+    "nuances": "64B exclut notamment le cas d’aucun pli remporté après ou lors de la renonce, récidive du même joueur dans la même couleur, défaut de jouer une carte pénalisée ou du mort, découverte tardive après une annonce du camp non fautif à la donne suivante ou la fin du tour, douzième pli, renonces consommées des deux camps, correction 62C3. Un pli gagné par le mort ne compte pas comme gagné par le déclarant pour 64A. En présence de renonces des deux camps, reconstruire le résultat probable en l’absence de renonces (64C2b).",
+    "example": "Est renonce au 5e pli, que son partenaire Ouest gagne. EO remportent encore deux plis. Un pli est transféré automatiquement, sous réserve des exceptions ; ce n’est pas deux, car Est lui-même n’a pas remporté le pli de la renonce.",
+    "source": "jeu"
+  },
+  {
+    "id": "carte-penalisee-nature",
+    "title": "Carte exposée : principale ou secondaire ?",
+    "group": "Jeu de la carte",
+    "laws": "49–50",
+    "immediate": "Identifier le propriétaire, le rang, le mode d’exposition et si le partenaire a pu voir la carte. Garder la carte exposée jusqu’à décision. Ne pas confondre carte déjà jouée (45), attaque prématurée (57) et carte exposée (49).",
+    "decision": [
+      {
+        "label": "Carte secondaire",
+        "text": "Une seule petite carte (rang inférieur au Valet), exposée accidentellement, devient secondaire. Le défenseur ne peut jouer une autre petite carte de la même couleur avant celle-ci, mais peut jouer un honneur. Pas de restriction d’attaque pour le partenaire."
+      },
+      {
+        "label": "Carte principale",
+        "text": "Un honneur exposé, une carte issue d’un jeu délibéré ou toute carte lorsque plusieurs sont pénalisées. Jouer à la première occasion légale. Fournir à la couleur ou respecter une autre obligation prime."
+      }
+    ],
+    "nuances": "La main du déclarant et celle du mort ne peuvent contenir de cartes pénalisées (48). Des cartes nommées par un défenseur comme présentes dans sa main peuvent relever de 49. Vérifier les exceptions 47E, 68. L’information et le dommage se traitent conformément aux dispositions précises de 50C, 50E et 16C, notamment lorsque la carte est reprise.",
+    "example": "Ouest laisse tomber accidentellement son ♦6 seul. Carte secondaire ; il peut jouer ♦R avant ♦6, mais pas ♦4. S’il laisse tomber simultanément deux cartes visibles, toutes les cartes déclarées pénalisées sont principales.",
+    "source": "jeu"
+  },
+  {
+    "id": "cartes-penalisees-options",
+    "title": "Carte(s) pénalisée(s) : choix du déclarant",
+    "group": "Jeu de la carte",
+    "laws": "50–51 (et 52)",
+    "immediate": "Repérer à qui appartient la carte principale et qui doit jouer ou attaquer. Le partenaire du fautif attend le choix du déclarant avant d’attaquer.",
+    "decision": [
+      {
+        "label": "Le fautif doit jouer",
+        "text": "Une carte principale est jouée dès que cela est légal. Si plusieurs peuvent être jouées, le déclarant en désigne une."
+      },
+      {
+        "label": "Le partenaire attaque, une couleur pénalisée",
+        "text": "Le déclarant peut imposer ou interdire cette couleur ; reprendre alors les cartes pénalisées de cette couleur. L’interdiction subsiste tant que le partenaire garde la main. Il peut aussi n’exercer aucune restriction : les cartes restent pénalisées et les options sont renouvelées si le partenaire conserve la main."
+      },
+      {
+        "label": "Plusieurs couleurs pénalisées",
+        "text": "Le déclarant peut imposer une des couleurs ou en interdire une ou plusieurs. Reprendre les cartes de la couleur concernée ; conserver les autres. Sans restriction, les cartes restent exposées."
+      }
+    ],
+    "nuances": "Si l’attaque exigée est impossible, jouer une autre carte légale conformément à 59. 52 traite le non-respect : le déclarant peut accepter la carte irrégulière (obligatoirement s’il a déjà joué ensuite) et la carte pénalisée reste exposée ; s’il refuse, remplacer par la carte imposée et la carte retirée devient principale. Une carte reprise sur choix du déclarant devient une information non autorisée pour le partenaire ; après qu'une carte pénalisée a été jouée, les circonstances de son exposition deviennent non autorisées pour le partenaire. Examiner le dommage lié à la carte exposée selon 50E4.",
+    "example": "Ouest possède ♣D et ♥9, deux cartes principales. Est est en main. Le déclarant interdit Trèfle : Ouest reprend ♣D, ♥9 reste pénalisé ; Est ne peut attaquer Trèfle tant qu’il garde la main.",
+    "source": "jeu"
+  },
+  {
+    "id": "entame-hors-tour",
+    "title": "Le mauvais défenseur entame face visible",
+    "group": "Jeu de la carte",
+    "laws": "41, 53–54, 50",
+    "immediate": "Faire cesser l’étalement. Repérer le déclarant présumé, l’entameur attendu, la carte visible et les cartes éventuellement vues. Si le bon entameur a déjà posé une carte cachée, il la reprend.",
+    "decision": [
+      {
+        "label": "Le déclarant devient le mort",
+        "text": "Il peut choisir d’étaler sa main ; son partenaire devient alors déclarant. L’étalement d’une ou plusieurs de ses cartes entraîne l’étalement complet."
+      },
+      {
+        "label": "Il accepte et reste déclarant",
+        "text": "Le mort s’étale normalement ; la seconde carte est jouée de la main du déclarant. S’il joue cette seconde carte du mort, elle ne peut être retirée sauf renonce. S’il a pu voir une carte du mort, il doit accepter, sauf exposition pendant les annonces (24)."
+      },
+      {
+        "label": "Il refuse l’entame",
+        "text": "L’entame irrégulière devient carte pénalisée principale. Le défenseur normalement à l’entame subit les choix prévus par 50D2 : imposer la couleur, l’interdire ou ne pas restreindre."
+      }
+    ],
+    "nuances": "Distinguer une entame encore cachée, une entame face visible, et une erreur provenant d’une instruction erronée d’un adversaire (47E1). Une entame tentée par le camp du déclarant relève de 24. En cours de jeu, voir 53, 55–56 ; à la 13e levée, attaque hors tour annulée. Avec écrans, voir fiche dédiée, règlement de compétition.",
+    "example": "Sud déclare 3SA. Est entame ♥V face visible, alors qu’Ouest devait entamer. Sud refuse : ♥V reste carte pénalisée principale d’Est et Sud choisit les restrictions éventuelles sur l’entame d’Ouest.",
+    "source": "jeu"
+  },
+  {
+    "id": "changement-declaration",
+    "title": "Un joueur veut changer son annonce",
+    "group": "Annonces",
+    "laws": "25",
+    "immediate": "Ne pas permettre un remplacement spontané. Établir la première intention réelle, la position du partenaire et si la période des annonces est encore ouverte.",
+    "decision": [
+      {
+        "label": "Erreur de geste ou de parole",
+        "text": "Si la déclaration ne correspond pas à l’intention du joueur et que son partenaire n’a pas déclaré ensuite, la déclaration réellement voulue peut la remplacer tant que la période des annonces n’est pas terminée. Pas de restriction d’attaque au titre de 26."
+      },
+      {
+        "label": "L’annonce était voulue au moment de la faire",
+        "text": "Une distraction, un changement d’avis ou une erreur d’évaluation n’est pas une erreur mécanique. Si le joueur tente une substitution non permise, l’adversaire de gauche peut l’accepter, notamment en déclarant volontairement sur elle ; sinon annuler la substitution et conserver l’annonce initiale."
+      }
+    ],
+    "nuances": "Si un changement est autorisé, l’adversaire de gauche peut également reprendre sa déclaration consécutive ; traiter l’information selon 16C. Une irrégularité retirée peut entraîner 26, sauf dans la correction autorisée prévue par 25A.",
+    "example": "Sud veut ouvrir 1♥ mais sort le carton 1♦ par erreur. Nord n’a pas encore parlé. Si l’arbitre établit que 1♥ était bien l’intention au moment du geste, il autorise 1♥. Si Sud avait choisi 1♦ puis s’en ravise, ce n’est pas une correction mécanique.",
+    "source": "annonces"
+  },
+  {
+    "id": "arbitrage-ecrans",
+    "title": "Arbitrer une annonce avec écran",
+    "group": "Écrans",
+    "laws": "RNC FFB 85–92, 94–95 (2026)",
+    "immediate": "Distinguer ce qui est connu de chaque côté de l’écran. Relever si le chariot a franchi le guichet et qui l’a transféré. Éviter les échanges audibles par le partenaire.",
+    "decision": [
+      {
+        "label": "Le chariot n’a pas traversé",
+        "text": "Pour les incidents visés par 90.4 (lois 25–32 et 35–39), le voisin signale l’erreur et fait venir l’arbitre. Rectifier sans pénalité et sans possibilité d’acceptation, sans informer inutilement le côté opposé."
+      },
+      {
+        "label": "Le chariot a traversé involontairement",
+        "text": "Appliquer la loi ordinaire concernée. Si le voisin du fautif a fait passer le chariot sans remarquer l’irrégularité, il a accepté celle-ci pour son camp dans les cas où elle était légalement acceptable. Une déclaration inadmissible ne devient pas valable. Si transfert délibéré, examiner 72C."
+      },
+      {
+        "label": "Explications et tempo",
+        "text": "Chaque partenaire alerte son propre voisin, sans informer le partenaire. Les questions et réponses sont écrites. Traiter les différences de tempo selon 94–95 ; ne pas signaler le tempo du voisin pendant les annonces, sauf autre irrégularité nécessitant l’appel."
+      }
+    ],
+    "nuances": "La loi 25 reste applicable après le transfert (art. 91, sous réserve de 90.4.2). Art. 90.1 : le mort peut signaler en premier une carte prématurément exposée par un défenseur. Nombre incorrect de cartes : appliquer le régime spécifique 90.2. Une information passée de façon audible peut être non autorisée pour son propre camp (89). Le seuil de 20 secondes est un repère de transfert, pas un droit automatique à réparation : lire 94–95 ensemble et évaluer le contexte. Questions en jeu de la carte par écrit au voisin, guichet fermé ; avant la fin du jeu aucun joueur ne demande à son partenaire si l’adversaire a alerté ni comment il a expliqué (88.2). Applicabilité limitée aux compétitions FFB avec écrans ; vérifier conditions particulières.",
+    "example": "Nord met une enchère insuffisante sur le chariot. Est la remarque avant que Nord ne transfère le chariot vers Sud et Ouest. Il appelle discrètement l’arbitre : l’erreur est corrigée et l’autre côté n’en est pas avisé, sauf nécessité réglementaire.",
+    "source": "ecrans"
+  },
+  {
+    "id": "jeu-premature",
+    "title": "Un défenseur joue avant son partenaire",
+    "group": "Jeu de la carte",
+    "laws": "57 (et 59)",
+    "immediate": "Ne pas laisser finir le pli. Identifier qui devait fournir, si la carte vise le pli actuel ou le suivant, et si le déclarant a déjà joué des deux mains.",
+    "decision": [
+      {
+        "label": "Avant que son partenaire ait joué",
+        "text": "La carte irrégulière devient pénalisée principale. Le déclarant décide d’une contrainte pour le partenaire : plus haute carte ou plus basse carte de la couleur demandée, jeu d’une autre couleur précisée, ou interdiction d’une autre couleur précisée."
+      },
+      {
+        "label": "Au tour de l’adversaire de droite du défenseur",
+        "text": "Si ce défenseur joue prématurément sans attaquer, la carte doit être jouée à son tour si elle est légale ; sinon elle devient pénalisée principale. Examiner 16."
+      },
+      {
+        "label": "Contrainte impossible",
+        "text": "Si le partenaire ne peut légalement la respecter, il joue n’importe quelle carte autorisée (59)."
+      }
+    ],
+    "nuances": "Pas de faute du défenseur avant son partenaire si le déclarant a déjà joué des deux mains, ou si le mort a prématurément choisi de lui-même une carte ou suggéré illégalement un jeu. La carte du mort doit avoir été appelée ou désignée pour être réputée jouée. Jeu prématuré du déclarant (hors attaque) : une carte légale jouée est maintenue.",
+    "example": "Ouest attaque ♦4 ; le déclarant joue du mort, mais Ouest sort déjà une carte pour le pli suivant avant qu’Est ait fourni. Elle devient principale ; Sud peut imposer à Est de jouer son plus petit Carreau, s’il en possède.",
+    "source": "jeu"
+  },
+  {
+    "id": "carte-exposee-annonces",
+    "title": "Une carte est montrée pendant les annonces",
+    "group": "Annonces",
+    "laws": "24",
+    "immediate": "Repérer si la carte a pu être vue par le partenaire du fautif, son rang, le nombre de cartes et si elle a été prématurément attaquée. Ne pas la remettre aussitôt dans la main.",
+    "decision": [
+      {
+        "label": "Une seule petite carte, non attaquée",
+        "text": "Elle reste visible jusqu’à la fin des annonces. Aucune obligation supplémentaire de Passe à ce stade."
+      },
+      {
+        "label": "Un honneur, une attaque prématurée ou plusieurs cartes",
+        "text": "Les cartes restent visibles et le partenaire du fautif doit passer à sa prochaine occasion de déclarer."
+      },
+      {
+        "label": "À la fin des annonces",
+        "text": "Si le fautif est déclarant ou mort, il reprend ses cartes. S’il est en défense, elles deviennent pénalisées, selon 50 et 51."
+      }
+    ],
+    "nuances": "L’information des cartes exposées profite licitement aux adversaires et ne doit pas être exploitée par le camp fautif. Examiner 16C, et 72C pour le dommage lié au Passe imposé. Un jeu accidentel après le début du jeu peut relever d’une autre loi : confirmer la phase exacte.",
+    "example": "Au premier tour d’annonces, Est laisse voir seul son ♠V. Il reste sur la table ; Ouest doit passer une fois, à son prochain tour de parole. Si Est finit défenseur, le Valet devient une carte pénalisée principale.",
+    "source": "annonces"
+  },
+  {
+    "id": "cartes-simultanees",
+    "title": "Deux cartes sont jouées en même temps",
+    "group": "Jeu de la carte",
+    "laws": "58, 47, 50, 67",
+    "immediate": "Identifier si les cartes viennent de deux joueurs ou de la même main, combien de faces étaient visibles et si les camps ont déjà joué au pli suivant.",
+    "decision": [
+      {
+        "label": "Deux joueurs",
+        "text": "Le jeu simultané avec le jeu légal de l’autre joueur est traité comme s’il lui avait immédiatement succédé."
+      },
+      {
+        "label": "Une seule main, une face visible",
+        "text": "La carte montrée est celle du pli. Les cartes restées cachées sont reprises sans autre rectification."
+      },
+      {
+        "label": "Une seule main, plusieurs faces visibles",
+        "text": "Le propriétaire désigne la carte jouée ; en défense, chaque autre carte exposée devient pénalisée. Un adversaire ayant joué après la carte reprise peut reprendre et remplacer la sienne ; examiner 16C."
+      }
+    ],
+    "nuances": "Si l’erreur n’est remarquée qu’après que les deux camps ont joué pour le pli suivant, passer à la loi 67 relative au pli défectueux. Une carte pénalisée est ensuite traitée sous 50 ; si plusieurs cartes sont pénalisées simultanément, toutes sont principales.",
+    "example": "Est joue simultanément ♠3 et ♠5 ; seule la face du ♠5 était visible. Le ♠5 est la carte jouée, le ♠3 revient dans la main sans pénalité de carte.",
+    "source": "jeu"
+  },
+  {
+    "id": "declaration-comparable",
+    "title": "Le remplacement d’une annonce est-il comparable ?",
+    "group": "Annonces",
+    "laws": "23 (et 27, 30–32)",
+    "immediate": "Comparer les significations convenues de la déclaration retirée et de celle de remplacement. Ne pas se fonder seulement sur la main du joueur ou sur l’identité des symboles.",
+    "decision": [
+      {
+        "label": "Sens proche",
+        "text": "Le remplacement exprime la même idée ou un sens suffisamment voisin de celui de l’annonce irrégulière."
+      },
+      {
+        "label": "Information plus précise",
+        "text": "Le remplacement restreint l’ensemble des mains ou significations déjà annoncées sans apporter de possibilités étrangères à cet ensemble."
+      },
+      {
+        "label": "Fonction identique",
+        "text": "L’objectif conventionnel du remplacement correspond à celui de la déclaration initiale (par exemple même type de question au partenaire)."
+      }
+    ],
+    "nuances": "Un seul des trois critères suffit ; l’arbitre apprécie au regard des ententes de la paire et de la situation. Le défaut de comparabilité entraîne les conséquences prévues par la loi de l’incident concerné, pas une sanction unique. Quand le remplacement comparable permet la poursuite, examiner à la fin un dommage lié à l’irrégularité initiale (23C, 12C).",
+    "example": "La déclaration retirée promettait, selon les accords, au moins quatre Cœurs et 8–12 points. Un remplacement en promet au moins quatre et 10–12 points, sans autre condition incompatible. Ce peut être un sous-ensemble comparable ; vérifier les accords et le contexte avant de conclure.",
+    "source": "annonces"
+  },
+  {
+    "id": "retrait-restrictions-attaque",
+    "title": "Annonce retirée : restreindre une attaque ?",
+    "group": "Annonces",
+    "laws": "26 (23, 16C, 59)",
+    "immediate": "Identifier le fautif, la déclaration finale à ce tour et sa comparabilité. Vérifier si le fautif devient défenseur, puis à quel moment son partenaire est en main.",
+    "decision": [
+      {
+        "label": "Remplacement comparable",
+        "text": "Aucune restriction d’attaque pour le camp du fautif au titre de 26. Reste la possibilité d’examiner un dommage selon 23C."
+      },
+      {
+        "label": "Non comparable et fautif devenu défenseur",
+        "text": "À la première occasion d’attaquer du partenaire du fautif, le déclarant peut lui interdire une seule couleur qui n’a pas été spécifiée dans les annonces légales du fautif. L’interdiction dure tant que ce partenaire reste en main."
+      }
+    ],
+    "nuances": "Ce droit n’est pas celui d’imposer une attaque ni d’interdire plusieurs couleurs. Ne pas le confondre avec 50D/51 sur les cartes pénalisées. Il dépend des dispositions de la loi initiale, notamment l’absence de restriction prévue par 25A ou 27B1. Si le partenaire ne peut respecter l’interdiction, examiner 59. Information non autorisée et dommage : 16C, 72C selon le cas.",
+    "example": "Un défenseur a remplacé une annonce retirée par une déclaration non comparable. Les annonces légales de ce défenseur ont spécifié Pique. Quand son partenaire obtient la main pour la première fois, le déclarant peut lui interdire Trèfle, s’il n’a pas été spécifié, mais pas Pique.",
+    "source": "annonces"
+  },
+  {
+    "id": "entame-hors-tour-ecran",
+    "title": "Entame du mauvais côté avec écran",
+    "group": "Écrans",
+    "laws": "RNC FFB 93 (2026), 54, 72C",
+    "immediate": "Vérifier si le guichet est ouvert, qui l’a ouvert, qui pouvait voir la mauvaise entame et si une seconde entame est déjà face visible. Le voisin du défenseur doit tenter d’empêcher l’erreur.",
+    "decision": [
+      {
+        "label": "Guichet encore fermé",
+        "text": "Retirer l’entame hors tour sans autre rectification."
+      },
+      {
+        "label": "Guichet ouvert, une mauvaise entame face visible",
+        "text": "Si un défenseur ou le joueur du camp déclarant qui ne pouvait pas voir cette entame a ouvert, appliquer la loi 54. Si c’est le joueur du camp déclarant qui pouvait la voir, l’entame est acceptée et le déclarant présumé reste déclarant ; examiner un avantage prévisible selon 72C."
+      },
+      {
+        "label": "Deux entames face visible",
+        "text": "La carte du défenseur qui ne devait pas entamer devient une carte pénalisée principale. Une carte exposée par le camp du déclarant relève de 48."
+      }
+    ],
+    "nuances": "Ne pas transposer mécaniquement les procédures sans écran. Il s’agit du RNC FFB en vigueur identifié juillet 2026 ; vérifier si des conditions particulières s’appliquent à l’épreuve.",
+    "example": "Sud déclare. Est, du côté de Nord, entame hors tour ; le guichet est encore fermé et Nord empêche son ouverture. Est reprend la carte sans autre rectification. Variante : Nord ouvre malgré la mauvaise entame visible de son côté, Sud reste déclarant et celle-ci est acceptée, sous réserve de 72C.",
+    "source": "ecrans"
+  },
+  {
+    "id": "explication-ou-application",
+    "title": "La paire s’est trompée : annonce ou explication ?",
+    "group": "Annonces",
+    "laws": "20–21, 40, 75",
+    "immediate": "Recueillir séparément les explications des joueurs, consulter la fiche de conventions et les preuves d’accord. Distinguer ce qui a été convenu de ce qui a effectivement été annoncé.",
+    "decision": [
+      {
+        "label": "Accord expliqué avec précision, annonce mal appliquée",
+        "text": "Une erreur d’application du système n’est pas en elle-même une information erronée aux adversaires. L’explication ne doit pas être modifiée pour correspondre à la main. Le résultat est maintenu sous réserve des autres irrégularités démontrées (notamment utilisation d’information non autorisée)."
+      },
+      {
+        "label": "Accord expliqué inexactement",
+        "text": "Information erronée. L’auteur de l’explication appelle l’arbitre avant l’entame visible s’il a découvert son erreur, ou durant le jeu s’il la découvre alors. Le partenaire ne corrige pas pendant les annonces : déclarant/mort, corriger après le Passe final ; défenseur, après le jeu. Examiner 21B, 47E2 et dommage."
+      },
+      {
+        "label": "Aucun accord commun établi",
+        "text": "Les adversaires avaient le droit de connaître cette absence d’accord. Appliquer 21B et reconstruire le résultat probable avec l’information adéquate. En l’absence de preuves contraires, 21B1(b) conduit à présumer une explication erronée plutôt qu’une annonce mal appliquée."
+      }
+    ],
+    "nuances": "L’écart entre l'annonce et l’explication entendue est une information non autorisée pour le joueur ; il ne peut en tirer avantage. Distinguer accord explicite et entente implicite issue de la pratique de la paire. Si l’explication a lésé les adversaires, évaluer la marque ajustée selon 75D3. Avec écran, les explications sont données séparément selon RNC 92 ; vérifier les informations qui ont réellement été transmises de chaque côté.",
+    "example": "Une paire joue 2♦ Texas Cœur sur 1SA. Sud répond 2♦ en pensant à une convention différente et Nord explique correctement le Texas : erreur d’application. À l’inverse, si leur accord est Texas Cœur et que Nord explique 2♦ naturel aux adversaires, l’explication est erronée ; analyser le dommage éventuel.",
+    "source": "ethique"
+  }
+]
