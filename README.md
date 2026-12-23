@@ -1,14 +1,17 @@
 # REF — aide à l’arbitrage du bridge
 
-Le site statique contient 18 fiches originales, classées par thème. Les fichiers SVG Patton sont les originaux inchangés. Les anciennes images PNG restent conservées dans le dépôt ; le site ne les charge plus.
+- `/REF/` : page historique restaurée à l’identique.
+- `/REF/fiches/` : version alternative, les 18 fiches originales, classées par thème, accessibles et imprimables.
 
-## Mise à jour
+Les anciens fichiers PNG et les SVG Patton restent inchangés à la racine. Leur affichage dépend des droits détenus ; l'autorisation de réexposer les fiches historiques doit être confirmée avant publication. Les deux SVG Patton sont aussi copiés à l’identique dans le sous-dossier pour la consultation hors ligne.
 
-1. Modifier `fiches.json` en préservant les identifiants des fiches (utilisés par les liens profonds).
-2. Exécuter `python3 build_ref.py` pour reconstruire `index.html` et le cache `sw.js`.
-3. Prévisualiser sous un serveur HTTP local. Le site fonctionne à la racine d’un sous-chemin comme `/REF/` ; aucun CDN ou service tiers n'est nécessaire pour lire et rechercher les fiches.
+## Mise à jour des fiches originales
 
-Le service worker rend disponibles hors ligne, après une première visite en ligne, la page, ses styles, son JavaScript et les deux SVG. Les liens vers les textes réglementaires restent des liens externes.
+1. Modifier `fiches.json` en préservant les identifiants des fiches (liens profonds).
+2. Exécuter `python3 build_ref.py` pour reconstruire uniquement `fiches/index.html`, ses copies d’assets et `fiches/sw.js`. Ne pas réécrire `index.html`.
+3. Prévisualiser sous un serveur HTTP local à `/REF/` et `/REF/fiches/`.
+
+Le service worker de `/REF/fiches/` rend disponibles après première visite en ligne la page alternative, ses styles, son JavaScript et les deux SVG. La page historique retrouve son fonctionnement antérieur ; le service worker auparavant enregistré à la racine se retire à la première mise à jour en ligne, sans toucher le cache de la version alternative.
 
 ## Recette
 
@@ -18,4 +21,4 @@ Le service worker rend disponibles hors ligne, après une première visite en li
 NODE_PATH=/chemin/node_modules CHROMIUM=/chemin/chromium REF_TEST_OUTPUT=/tmp/ref-test-artifacts node tests/ref-smoke.cjs
 ```
 
-Le test démarre un serveur HTTP local sous `/REF/` et vérifie le contenu exact des 18 fiches, les liens, l'intégrité SHA256 des deux SVG, la recherche sans accents et par numéro de loi, le clavier et le focus, les tailles 320/390/1280, la pagination A4 (18 pages et une fiche seule), la consultation hors ligne et l'absence de requêtes vers les anciens PNG.
+Le test vérifie les deux URLs, la transition de l'ancien service worker racine, la conservation de caches non concernés, les 18 fiches exactes de l'alternative, la recherche/ancres, les SVG, les tailles 320/390/1280, la pagination A4 et sa consultation hors ligne, sans requête réelle externe ni ancien PNG.
