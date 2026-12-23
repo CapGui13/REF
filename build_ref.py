@@ -7,6 +7,8 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent
+OUTPUT = ROOT / "fiches"
+OUTPUT.mkdir(exist_ok=True)
 SOURCES = {
     "annonces": ("Code international — lois 17 à 39", "https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-17-a-39-183998", "Code 2017"),
     "jeu": ("Code international — lois 40 à 64", "https://comite-du-hurepoix.club.ffbridge.fr/en-savoir-plus/code-international-lois-40-a-64-183999", "Code 2017"),
@@ -93,26 +95,33 @@ index = f"""<!doctype html>
 </body>
 </html>
 """
-(ROOT / "index.html").write_text(index, encoding="utf-8")
+(OUTPUT / "index.html").write_text(index, encoding="utf-8")
+# Keep identical copies scoped to the alternative page for offline SVG navigation.
+for name in ("ref.css", "ref.js", *PATTON):
+    (OUTPUT / name).write_bytes((ROOT / name).read_bytes())
 assets = ["index.html", "ref.css", "ref.js", *PATTON]
-fingerprint = hashlib.sha256(b"".join((ROOT / n).read_bytes() for n in assets)).hexdigest()[:16]
+fingerprint = hashlib.sha256(b"".join((OUTPUT / n).read_bytes() for n in assets)).hexdigest()[:16]
 cached = json.dumps(["./", *assets], ensure_ascii=False)
 sw = f"""// Cache REF autonome; aucun ancien scan ni ressource tierce.
-const CACHE = 'ref-arbitrage-{fingerprint}';
+const OWN_SCOPE = new URL(self.registration.scope).pathname === '/REF/fiches/';
+const PREFIX = 'ref-fiches-/REF/fiches/-';
+const CACHE = PREFIX + '{fingerprint}';
 const ASSETS = {cached}.map(path => new URL(path, self.registration.scope).href);
 self.addEventListener('install', event => {{
+  if (!OWN_SCOPE) {{ event.waitUntil(Promise.reject(new Error('Invalid REF fiches scope'))); return; }}
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 }});
 self.addEventListener('activate', event => {{
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('ref-arbitrage-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  if (!OWN_SCOPE) return;
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 }});
 self.addEventListener('fetch', event => {{
-  if (event.request.method !== 'GET' || !ASSETS.includes(event.request.url)) return;
+  if (!OWN_SCOPE || event.request.method !== 'GET' || !ASSETS.includes(event.request.url)) return;
   event.respondWith(fetch(event.request).catch(async () => {{
     const cache = await caches.open(CACHE);
     return await cache.match(event.request) || Response.error();
   }}));
 }});
 """
-(ROOT / "sw.js").write_text(sw, encoding="utf-8")
+(OUTPUT / "sw.js").write_text(sw, encoding="utf-8")
 print(f"REF: {len(data)} fiches, {len(GROUPS)} thèmes, cache {fingerprint}.")
